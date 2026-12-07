@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=62 format=2]
+[gd_resource type="Resource" load_steps=64 format=2]
 
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/MGEPNewContent.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/translations/mgep_translation.en.translation" type="Translation" id=2]
@@ -61,10 +61,14 @@
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_pistol/2/ghost_pistol_2_data.tres" type="Resource" id=59]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd" type="Script" id=60]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/gain_stat_when_killed_single_scaling_effect.gd" type="Script" id=61]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/title_screen/content_set/mgep_logo.png" type="Texture" id=62]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/title_screen/content_set/mgep_ico.png" type="Texture" id=63]
 
 [resource]
 script = ExtResource( 1 )
 content_name = "MGEP_CONTENT_NAME"
+content_icon = ExtResource( 63 )
+content_logo = ExtResource( 62 )
 my_id = ""
 groups_in_all_zones = [  ]
 music_tracks = [  ]
