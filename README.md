@@ -47,6 +47,8 @@ Weapon families (each with four upgrade tiers):
 
 `NewContentData.tres` is the aggregate resource consumed by the loader. Item `ghost_tree` (幽魂树, tier 1) is registered through the standard item data schema.
 
+The pack also supplies character-specific starting weapon choices through NCL's `extra_starting_weapons`, covering 50 base-game, 14 DLC1 and 10 DLC2 characters. Bull and Beast Master retain their native no-weapons rule; the other 72 characters receive additional choices. Vanilla character resources are unchanged. See the [per-character selection rationale and restrictions (简体中文)](docs/STARTING_WEAPONS.zh-CN.md).
+
 ## Runtime model
 
 Runtime extensions stay organized around the system that owns the behavior:
