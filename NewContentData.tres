@@ -154,7 +154,20 @@ extra_starting_weapons = {
 "character_arsonist": [ "weapon_mgep_ghost_taser_1", "weapon_mgep_ghost_rocket_launcher_1" ],
 "character_mad_scientist": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_taser_1" ],
 "character_poacher": [ "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_rocket_launcher_1" ],
-"character_survivor": [ "weapon_mgep_ghost_wand_1" ]
+"character_survivor": [ "weapon_mgep_ghost_wand_1" ],
+"character_yztato_arsonist": [ "weapon_mgep_ghost_taser_1" ],
+"character_yztato_baseball_player": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_spiky_shield_1" ],
+"character_yztato_berserker": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_jousting_lance_1" ],
+"character_yztato_blade_dancer": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_trident_1" ],
+"character_yztato_bomber": [  ],
+"character_yztato_chi_sword_wielder": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_jousting_lance_1" ],
+"character_yztato_fanatic": [ "weapon_mgep_ghost_taser_1", "weapon_mgep_ghost_wrench_1", "weapon_mgep_ghost_wand_1" ],
+"character_yztato_gluttony": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_spiky_shield_1" ],
+"character_yztato_jiangchen": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_spiky_shield_1" ],
+"character_yztato_minotaur": [  ],
+"character_yztato_stitch_freak": [ "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_pruner_1" ],
+"character_yztato_sword_immortal": [ "weapon_mgep_ghost_sword_1" ],
+"character_yztato_xiake": [ "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_spiky_shield_1" ]
 }
 effects = [ ExtResource( 60 ), ExtResource( 61 ) ]
 consumables = [  ]
