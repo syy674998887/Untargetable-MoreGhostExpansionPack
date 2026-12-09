@@ -1,4 +1,4 @@
-extends "res://weapons/ranged/ranged_weapon.gd"
+extends RangedWeapon
 
 var _mgep_is_on_cooldown: bool = false
 

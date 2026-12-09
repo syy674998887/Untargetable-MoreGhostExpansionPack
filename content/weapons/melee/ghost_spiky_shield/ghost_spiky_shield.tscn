@@ -6,7 +6,7 @@
 [ext_resource path="res://weapons/shooting_behaviors/melee_weapon_shooting_behavior.gd" type="Script" id=4]
 [ext_resource path="res://visual_effects/shader_noise_displacement.tres" type="Shader" id=5]
 [ext_resource path="res://visual_effects/sprite_following_weapon.gd" type="Script" id=6]
-[ext_resource path="res://weapons/melee/melee_weapon.gd" type="Script" id=7]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_melee_weapon.gd" type="Script" id=7]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_spiky_shield/ghost_spiky_shield_aura.webp" type="Texture" id=8]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_spiky_shield/ghost_spiky_shield_aura_outline.webp" type="Texture" id=9]
 

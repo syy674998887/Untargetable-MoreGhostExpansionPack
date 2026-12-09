@@ -1,10 +1,8 @@
-extends "res://weapons/melee/melee_weapon.gd"
+extends "res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_melee_weapon.gd"
 
-# 幽魂扳手本体。
-#
-# 它召唤的炮塔通过 meta 弱引用回指某一把扳手（见 extensions/turret.gd），
-# 炮塔造成的击杀在这里累计，从而记到这把扳手头上，
-# 不需要改动 weapon_data / run_data / main。
+# The turret it summons uses a meta weak reference to refer back to a particular wrench (see extensions/turret.gd).
+# The kills attributed to the turret are accumulated here and thus credited to this wrench.
+# There is no need to modify the scripts `weapon_data`, `run_data`, or `main`.
 
 const GhostWrenchTurretEffect = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd")
 
@@ -12,7 +10,6 @@ var _ghost_wrench_turrets: Array = []
 
 
 func _ready() -> void:
-	# _ready 在 Godot 3 会沿脚本继承链自动逐层调用，这里不要手动调 ._ready()。
 	add_to_group(GhostWrenchTurretEffect.WRENCH_GROUP)
 
 

@@ -1,4 +1,4 @@
-extends "res://weapons/melee/melee_weapon.gd"
+extends MeleeWeapon
 
 var _mgep_is_on_cooldown: bool = false
 
