@@ -68,6 +68,8 @@ The custom `mgep_gain_stat_when_killed_single_scaling` effect scales a stat when
 
 `mod_main.gd` is the runtime entry point and installs every extension above. `MGEPNewContent.gd` extends the loader's `NewContent.gd` base.
 
+Ghost Trident and Ghost Bow use scene-local `content/weapons/melee/ghost_melee_weapon.gd` and `content/weapons/ranged/ghost_ranged_weapon.gd`, inheriting the vanilla melee and ranged scripts respectively. Whenever the game switches to `custom_on_cooldown_sprite`, these scripts hide `Sprite/aura` and `outline_sprite` when present. Returning to the attack texture restores the aura and shows the outline only for upgraded weapons with weapon highlighting enabled. Highlight refreshes during cooldown keep the outline hidden. Ghost Trident retains its two short attack intervals before the third attack's long cooldown; Ghost Bow switches after each shot. The bow scene currently has neither optional visual node.
+
 ## Installation
 
 Requirements: **Brotato 1.2.0.5**, **Brotato Mod Loader 6.3.0**, and [Yoko-NewContentLoader](https://github.com/CYoJkoY/Yoko-NewContentLoader).

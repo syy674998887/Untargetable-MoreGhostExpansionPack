@@ -8,7 +8,7 @@
 [ext_resource path="res://visual_effects/sprite_following_weapon.gd" type="Script" id=6]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_trident/ghost_trident_aura.webp" type="Texture" id=7]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_trident/ghost_trident_aura_outline.webp" type="Texture" id=8]
-[ext_resource path="res://weapons/melee/melee_weapon.gd" type="Script" id=9]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_melee_weapon.gd" type="Script" id=9]
 
 [sub_resource type="ShaderMaterial" id=3]
 resource_local_to_scene = true
