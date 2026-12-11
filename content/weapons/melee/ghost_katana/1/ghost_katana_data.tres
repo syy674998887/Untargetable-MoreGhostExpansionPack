@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://items/sets/ethereal/ethereal_set_data.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/ghost_katana_icon.webp" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/1/ghost_katana_stats.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/ghost_katana.tscn" type="PackedScene" id=5]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/1/ghost_katana_effect_0.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_mgep_ghost_katana_1"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 3 )
+name = "WEAPON_MGEP_GHOST_KATANA"
+tier = 0
+value = 18
+effects = [ ExtResource( 6 ) ]
+tracking_text = "stats_gained"
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+weapon_id = "weapon_mgep_ghost_katana"
+type = 0
+sets = [ ExtResource( 2 ) ]
+scene = ExtResource( 5 )
+stats = ExtResource( 4 )

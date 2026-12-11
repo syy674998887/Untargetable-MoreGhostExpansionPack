@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=65 format=2]
+[gd_resource type="Resource" load_steps=66 format=2]
 
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/MGEPNewContent.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/translations/mgep_translation.en.translation" type="Translation" id=2]
@@ -64,6 +64,7 @@
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/title_screen/content_set/mgep_logo.png" type="Texture" id=62]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/title_screen/content_set/mgep_ico.png" type="Texture" id=63]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/stats/stat_trees.tres" type="Resource" id=64]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/1/ghost_katana_data.tres" type="Resource" id=65]
 
 [resource]
 script = ExtResource( 1 )
@@ -83,7 +84,7 @@ items = [ ExtResource( 28 ) ]
 meca_items = [  ]
 mutant_items = [  ]
 evolution_items = [  ]
-weapons = [ ExtResource( 32 ), ExtResource( 31 ), ExtResource( 30 ), ExtResource( 29 ), ExtResource( 36 ), ExtResource( 35 ), ExtResource( 34 ), ExtResource( 33 ), ExtResource( 40 ), ExtResource( 39 ), ExtResource( 38 ), ExtResource( 37 ), ExtResource( 45 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 48 ), ExtResource( 51 ), ExtResource( 50 ), ExtResource( 52 ), ExtResource( 49 ), ExtResource( 42 ), ExtResource( 47 ), ExtResource( 46 ), ExtResource( 41 ), ExtResource( 56 ), ExtResource( 55 ), ExtResource( 54 ), ExtResource( 53 ), ExtResource( 22 ), ExtResource( 59 ), ExtResource( 58 ), ExtResource( 57 ), ExtResource( 18 ), ExtResource( 25 ), ExtResource( 17 ), ExtResource( 19 ), ExtResource( 21 ), ExtResource( 27 ), ExtResource( 16 ), ExtResource( 20 ), ExtResource( 15 ), ExtResource( 26 ), ExtResource( 24 ), ExtResource( 23 ) ]
+weapons = [ ExtResource( 32 ), ExtResource( 31 ), ExtResource( 30 ), ExtResource( 29 ), ExtResource( 36 ), ExtResource( 35 ), ExtResource( 34 ), ExtResource( 33 ), ExtResource( 40 ), ExtResource( 39 ), ExtResource( 38 ), ExtResource( 37 ), ExtResource( 45 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 48 ), ExtResource( 51 ), ExtResource( 50 ), ExtResource( 52 ), ExtResource( 49 ), ExtResource( 42 ), ExtResource( 47 ), ExtResource( 46 ), ExtResource( 41 ), ExtResource( 56 ), ExtResource( 55 ), ExtResource( 54 ), ExtResource( 53 ), ExtResource( 22 ), ExtResource( 59 ), ExtResource( 58 ), ExtResource( 57 ), ExtResource( 18 ), ExtResource( 25 ), ExtResource( 17 ), ExtResource( 19 ), ExtResource( 21 ), ExtResource( 27 ), ExtResource( 16 ), ExtResource( 20 ), ExtResource( 15 ), ExtResource( 26 ), ExtResource( 24 ), ExtResource( 23 ), ExtResource( 65 ) ]
 extra_starting_weapons = {
 "character_apprentice": [ "weapon_mgep_ghost_sword_1" ],
 "character_archaeologist": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_pistol_1" ],

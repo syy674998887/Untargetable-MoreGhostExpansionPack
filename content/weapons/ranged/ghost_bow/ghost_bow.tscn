@@ -45,8 +45,8 @@ throwned_projectile_hide = [  ]
 throwned_texture_duration = 0.5
 
 [node name="Sprite" parent="." index="0"]
-position = Vector2( 38, -2 )
 texture = ExtResource( 3 )
+offset = Vector2( 38, -2 )
 
 [node name="Muzzle" parent="Sprite" index="1"]
 position = Vector2( 16, 2 )

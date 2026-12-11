@@ -46,19 +46,19 @@ script = ExtResource( 7 )
 outline_shader_mat = SubResource( 3 )
 
 [node name="Sprite" parent="." index="0"]
-position = Vector2( 19, 0 )
 texture = ExtResource( 3 )
+offset = Vector2( 19, 0 )
 
 [node name="Collision" parent="Sprite/Hitbox" index="0"]
-position = Vector2( -24, 0 )
 shape = SubResource( 1 )
 
 [node name="Muzzle" parent="Sprite" index="1"]
-position = Vector2( 24, 0 )
+position = Vector2( 46, 0 )
 
 [node name="aura" type="Sprite" parent="Sprite" index="3"]
 show_behind_parent = true
 material = SubResource( 4 )
+position = Vector2( 19, 0 )
 texture = ExtResource( 8 )
 script = ExtResource( 6 )
 
@@ -67,6 +67,7 @@ unique_name_in_owner = true
 visible = false
 show_behind_parent = true
 material = SubResource( 5 )
+position = Vector2( 19, 0 )
 texture = ExtResource( 9 )
 script = ExtResource( 6 )
 

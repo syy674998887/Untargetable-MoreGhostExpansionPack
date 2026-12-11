@@ -23,7 +23,7 @@ shader_param/outline_color_2 = Color( 0, 0, 0, 0 )
 shader_param/outline_color_3 = Color( 0, 0, 0, 0 )
 
 [sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 140, 16 )
+extents = Vector2( 102, 16 )
 
 [sub_resource type="ShaderMaterial" id=4]
 shader = ExtResource( 9 )
@@ -46,11 +46,11 @@ script = ExtResource( 4 )
 outline_shader_mat = SubResource( 3 )
 
 [node name="Sprite" parent="." index="0"]
-position = Vector2( 48, 0 )
 texture = ExtResource( 3 )
+offset = Vector2( 48, 0 )
 
 [node name="Collision" parent="Sprite/Hitbox" index="0"]
-position = Vector2( -56, 0 )
+position = Vector2( 12, 0 )
 shape = SubResource( 1 )
 
 [node name="Muzzle" parent="Sprite" index="1"]
@@ -59,6 +59,7 @@ position = Vector2( 32, 0 )
 [node name="aura" type="Sprite" parent="Sprite" index="3"]
 show_behind_parent = true
 material = SubResource( 4 )
+position = Vector2( 48, 0 )
 texture = ExtResource( 8 )
 script = ExtResource( 6 )
 
@@ -67,6 +68,7 @@ unique_name_in_owner = true
 visible = false
 show_behind_parent = true
 material = SubResource( 5 )
+position = Vector2( 48, 0 )
 texture = ExtResource( 7 )
 script = ExtResource( 6 )
 
