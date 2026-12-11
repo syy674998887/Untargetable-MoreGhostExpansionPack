@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource( 1 )
 cooldown = 36
-damage = 6
+damage = 9
 accuracy = 1.0
 crit_chance = 0.0
 crit_damage = 2.0
@@ -36,7 +36,7 @@ projectile_spread = 0.0
 piercing = 0
 piercing_dmg_reduction = 0.5
 bounce = 1
-bounce_dmg_reduction = 0.3
+bounce_dmg_reduction = 0.25
 can_bounce = true
 projectile_speed = 2000
 increase_projectile_speed_with_range = false
