@@ -3,6 +3,7 @@ extends Hitbox
 
 const MGEP_CRESCENT_SEGMENTS: int = 24
 const MGEP_CRESCENT_HALF_WIDTH: float = 92.0
+const MGEP_EMPOWERED_GROWTH_DISTANCE: float = 900.0
 
 var _mgep_weapon: Weapon = null
 var _mgep_collision: CollisionShape2D = null
@@ -10,6 +11,7 @@ var _mgep_direction: Vector2 = Vector2.RIGHT
 var _mgep_tint: Color = Color.white
 var _mgep_speed: float = 680.0
 var _mgep_max_distance: float = 620.0
+var _mgep_infinite_distance: bool = false
 var _mgep_travelled_distance: float = 0.0
 var _mgep_empowered: bool = false
 var _mgep_alpha: float = 1.0
@@ -18,6 +20,9 @@ var _mgep_main_points: PoolVector2Array = PoolVector2Array()
 var _mgep_core_points: PoolVector2Array = PoolVector2Array()
 
 # ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
+
+func _ready() -> void:
+	set_physics_process(false)
 
 func _draw() -> void:
 	var glow_color: Color = Color(_mgep_tint.r, _mgep_tint.g, _mgep_tint.b, 0.16)
@@ -38,16 +43,38 @@ func _physics_process(delta: float) -> void:
 	var travel_step: float = _mgep_speed * delta
 	global_position += _mgep_direction * travel_step
 	_mgep_travelled_distance += travel_step
+	if not ZoneService.current_zone_max_camera_rect.has_point(position):
+		mgep_deactivate()
+		return
 	var fade_in: float = clamp(_mgep_travelled_distance / 28.0, 0.0, 1.0)
-	var fade_out: float = clamp((_mgep_max_distance - _mgep_travelled_distance) / 74.0, 0.0, 1.0)
+	var fade_out: float = 1.0
+	if not _mgep_infinite_distance:
+		fade_out = clamp((_mgep_max_distance - _mgep_travelled_distance) / 74.0, 0.0, 1.0)
 	modulate.a = min(fade_in, fade_out) * _mgep_alpha
-	if _mgep_travelled_distance >= _mgep_max_distance:
+	if _mgep_empowered:
+		var growth: float = _mgep_travelled_distance / MGEP_EMPOWERED_GROWTH_DISTANCE
+		scale = Vector2.ONE * (1.0 + growth)
+	if not _mgep_infinite_distance and _mgep_travelled_distance >= _mgep_max_distance:
 		mgep_deactivate()
 
 # ══════════════════════════════════════════ Methods ══════════════════════════════════════════ #
 
+func mgep_get_shared_geometry() -> Dictionary:
+	var slash_script: Script = get_script()
+	if not slash_script.has_meta("mgep_slash_geometry"):
+		var slash_shape: RectangleShape2D = RectangleShape2D.new()
+		slash_shape.extents = Vector2(108.0, 35.0)
+		slash_script.set_meta("mgep_slash_geometry", {
+			"glow": mgep_make_crescent_points(1.5),
+			"main": mgep_make_crescent_points(1.0),
+			"core": mgep_make_crescent_points(0.42),
+			"shape": slash_shape
+		})
+	return slash_script.get_meta("mgep_slash_geometry")
+
 func mgep_make_crescent_points(thickness_scale: float) -> PoolVector2Array:
 	var points: PoolVector2Array = PoolVector2Array()
+	points.resize((MGEP_CRESCENT_SEGMENTS + 1) * 2)
 	for edge in range(2):
 		for step in range(MGEP_CRESCENT_SEGMENTS + 1):
 			var progress: float = float(step) / float(MGEP_CRESCENT_SEGMENTS)
@@ -59,7 +86,7 @@ func mgep_make_crescent_points(thickness_scale: float) -> PoolVector2Array:
 			var half_thickness: float = (2.0 + taper * 18.0) * thickness_scale
 			var normal: Vector2 = Vector2(-0.34 * x / MGEP_CRESCENT_HALF_WIDTH, -1.0).normalized()
 			var side: float = -1.0 if edge == 0 else 1.0
-			points.append(Vector2(x, center_y) + normal * half_thickness * side)
+			points[edge * (MGEP_CRESCENT_SEGMENTS + 1) + step] = Vector2(x, center_y) + normal * half_thickness * side
 	return points
 
 func mgep_initialize(weapon: Weapon) -> void:
@@ -69,14 +96,13 @@ func mgep_initialize(weapon: Weapon) -> void:
 	collision_layer = 8
 	collision_mask = 0
 	active = false
-	_mgep_glow_points = mgep_make_crescent_points(1.5)
-	_mgep_main_points = mgep_make_crescent_points(1.0)
-	_mgep_core_points = mgep_make_crescent_points(0.42)
+	var geometry: Dictionary = mgep_get_shared_geometry()
+	_mgep_glow_points = geometry["glow"]
+	_mgep_main_points = geometry["main"]
+	_mgep_core_points = geometry["core"]
 	_mgep_collision = CollisionShape2D.new()
 	_mgep_collision.name = "Collision"
-	var slash_shape: RectangleShape2D = RectangleShape2D.new()
-	slash_shape.extents = Vector2(108.0, 35.0)
-	_mgep_collision.shape = slash_shape
+	_mgep_collision.shape = geometry["shape"]
 	_mgep_collision.disabled = true
 	add_child(_mgep_collision)
 	connect("hit_something", self, "mgep_on_hit")
@@ -97,22 +123,25 @@ func mgep_launch(
 		mgep_deactivate()
 	_mgep_weapon = weapon
 	_mgep_empowered = is_empowered
-	_mgep_tint = tint
+	if _mgep_tint != tint:
+		_mgep_tint = tint
+		update()
 	_mgep_alpha = tint.a
 	_mgep_speed = max(1.0, speed)
 	_mgep_max_distance = max(1.0, max_distance)
+	_mgep_infinite_distance = max_distance <= 0.0
+	scale = Vector2.ONE
 	_mgep_travelled_distance = 0.0
 	_mgep_direction = attack_data["direction"].normalized()
 	global_position = attack_data["origin"]
 	rotation = _mgep_direction.angle() + PI / 2.0
-	var hitbox_args = Hitbox.HitboxArgs.new()
-	hitbox_args.scaling_stats = attack_data["scaling_stats"]
-	hitbox_args.accuracy = attack_data["accuracy"]
-	hitbox_args.crit_chance = attack_data["crit_chance"]
-	hitbox_args.crit_damage = attack_data["crit_damage"]
-	hitbox_args.burning_data = attack_data["burning_data"]
-	hitbox_args.is_healing = attack_data["is_healing"]
-	set_damage(max(1, int(round(attack_data["damage"] * damage_ratio))), hitbox_args)
+	_hitbox_args.scaling_stats = attack_data["scaling_stats"]
+	_hitbox_args.accuracy = attack_data["accuracy"]
+	_hitbox_args.crit_chance = attack_data["crit_chance"]
+	_hitbox_args.crit_damage = attack_data["crit_damage"]
+	_hitbox_args.burning_data = attack_data["burning_data"]
+	_hitbox_args.is_healing = attack_data["is_healing"]
+	set_damage(max(1, int(round(attack_data["damage"] * damage_ratio))) as int, _hitbox_args)
 	set_knockback(
 		attack_data["knockback_direction"],
 		attack_data["knockback_amount"],
@@ -127,12 +156,13 @@ func mgep_launch(
 	ignored_objects.clear()
 	active = true
 	modulate = Color(1.0, 1.0, 1.0, 0.0)
-	update()
+	set_physics_process(true)
 	_mgep_collision.set_deferred("disabled", false)
 	show()
 
 func mgep_deactivate() -> void:
 	active = false
+	set_physics_process(false)
 	ignored_objects.clear()
 	_mgep_collision.set_deferred("disabled", true)
 	hide()
