@@ -14,6 +14,8 @@ Status: implemented
 
 使用 NCL 现有字符串 ID 查询和内容集过滤机制；不增加运行时扩展，不修改原版或 NCL。逐角色依据、武器机制、无法完全匹配的套装奖励与特殊限制记录在 [配置说明](../../../../docs/STARTING_WEAPONS.zh-CN.md)。
 
+后续新增幽魂太刀（`weapon_mgep_ghost_katana`，近战、刀剑 + 幽魂套装，近战伤害与攻速缩放、击杀加攻速）后，为攻速或近战核心的角色追加该选项：官方角色为角斗士、狂人、士兵、病人、吸血鬼、骑士（II 级），以及本就覆盖全部幽魂武器族的幽灵；YzTato 为棒球手、剑舞者、剑仙。YzTato 可选总数因此由 22 变为 25。
+
 ## Alternatives considered
 
 - 修改原角色 `starting_weapons`：直接，但违反本任务的资源边界，且容易与其他 Mod 冲突。

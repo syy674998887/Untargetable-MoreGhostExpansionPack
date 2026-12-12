@@ -1,134 +1,145 @@
 extends "res://dlcs/dlc_1/dlc_1_data.gd"
 
 const MGEP_EFFECT_RULES: Dictionary = {
-    "id": {
-        "mgep_gain_stat_when_killed_single_scaling": {
-            "before_curse": Sign.POSITIVE,
-            "after_curse": Sign.NEGATIVE,
-            "curse": {"is_negative": true, "min_num": 1}
-        }
-    },
-    "key_hash": {},
-    "custom_key_hash": {}
+	"id": {
+		"mgep_gain_stat_when_killed_single_scaling": {
+			"before_curse": Sign.POSITIVE,
+			"after_curse": Sign.NEGATIVE,
+			"curse": {
+				"scaling_percent": {"is_negative": true, "min_num": 1}
+			}
+		},
+		"mgep_ghost_afterimage": {
+			"curse": {
+				"empowered_soul_cost": {"is_negative": true, "min_num": 1, "step": 1.0}
+			}
+		}
+	},
+	"key_hash": {},
+	"custom_key_hash": {}
 }
 
-# ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 func curse_item(
-    item_data: ItemParentData,
-    player_index: int,
-    turn_randomization_off: bool = false,
-    min_modifier: float = 0.0
+	item_data: ItemParentData,
+	player_index: int,
+	turn_randomization_off: bool = false,
+	min_modifier: float = 0.0
 ) -> ItemParentData:
-    var can_be_cursed: bool = ItemService.can_item_be_cursed(item_data)
-    var item_data_to_curse: ItemParentData = item_data
+	var can_be_cursed: bool = ItemService.can_item_be_cursed(item_data)
+	if not can_be_cursed:
+		return.curse_item(item_data, player_index, turn_randomization_off, min_modifier)
 
-    if can_be_cursed and has_effect_mgep(item_data.effects):
-        item_data_to_curse = item_data.duplicate()
+	var has_mgep_effect: bool = has_effect_mgep(item_data.effects)
+	var item_data_to_curse: ItemParentData = item_data
 
-        item_data_to_curse.effects = _mgep_set_effect_sign(
-            item_data.effects,
-            "before_curse"
-        )
+	if has_mgep_effect:
+		item_data_to_curse = item_data.duplicate()
+		item_data_to_curse.effects = _mgep_set_effect_sign(item_data.effects, "before_curse")
 
-    var cursed_item_data: ItemParentData =.curse_item(
-        item_data_to_curse,
-        player_index,
-        turn_randomization_off,
-        min_modifier
-    )
+	var cursed_item_data: ItemParentData =.curse_item(
+		item_data_to_curse,
+		player_index,
+		turn_randomization_off,
+		min_modifier
+	)
 
-    if not can_be_cursed:
-        return cursed_item_data
+	if not has_mgep_effect:
+		return cursed_item_data
 
-    cursed_item_data.effects = _mgep_set_effect_sign(
-        cursed_item_data.effects,
-        "after_curse"
-    )
-
-    return _mgep_curse_item(cursed_item_data, player_index, turn_randomization_off, min_modifier)
+	cursed_item_data.effects = _mgep_set_effect_sign(cursed_item_data.effects, "after_curse")
+	return _mgep_curse_item(cursed_item_data, turn_randomization_off, min_modifier)
 
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
 func _mgep_set_effect_sign(effects: Array, stage: String) -> Array:
-    var new_effects: Array = []
-    for effect in effects:
-        var effect_sign: int = get_effect_sign_mgep(effect, stage, effect.effect_sign)
-        if effect_sign == effect.effect_sign:
-            new_effects.append(effect)
-            continue
+	var updated_effects: Array = []
+	for effect in effects:
+		var effect_sign: int = get_effect_sign_mgep(effect, stage, effect.effect_sign)
+		if effect_sign == effect.effect_sign:
+			updated_effects.append(effect)
+			continue
 
-        var new_effect: Effect = effect.duplicate()
-        new_effect.effect_sign = effect_sign
-        new_effects.append(new_effect)
+		var updated_effect: Effect = effect.duplicate()
+		updated_effect.effect_sign = effect_sign
+		updated_effects.append(updated_effect)
 
-    return new_effects
+	return updated_effects
 
 func _mgep_curse_item(
-    cursed_item_data: ItemParentData,
-    _player_index: int,
-    turn_randomization_off: bool,
-    min_modifier: float
+	cursed_item_data: ItemParentData,
+	turn_randomization_off: bool,
+	min_modifier: float
 ) -> ItemParentData:
-    if not has_effect_mgep(cursed_item_data.effects):
-        return cursed_item_data
+	var updated_item_data: ItemParentData = cursed_item_data.duplicate()
+	var updated_effects: Array = []
 
-    var new_item_data: ItemParentData = cursed_item_data.duplicate()
-    var new_effects: Array = []
+	for effect in cursed_item_data.effects:
+		if not is_effect_mgep(effect):
+			updated_effects.append(effect)
+			continue
 
-    for effect in new_item_data.effects:
-        if not is_effect_mgep(effect):
-            new_effects.append(effect)
-            continue
+		var curse_rules: Dictionary = get_effect_rule_mgep(effect).get("curse", {})
+		if curse_rules.empty():
+			updated_effects.append(effect)
+			continue
 
-        var effect_modifier: float = _get_cursed_item_effect_modifier(
-            turn_randomization_off,
-            min_modifier
-        )
+		var effect_modifier: float = _get_cursed_item_effect_modifier(
+			turn_randomization_off,
+			min_modifier
+		)
+		var updated_effect: Effect = effect.duplicate()
+		_apply_mgep_curse_rules(updated_effect, curse_rules, effect_modifier)
+		updated_effects.append(updated_effect)
 
-        var new_effect: Effect = effect.duplicate()
-        var curse_rule: Dictionary = get_effect_rule_mgep(new_effect).get("curse", {})
+	updated_item_data.effects = updated_effects
+	return updated_item_data
 
-        if not curse_rule.empty():
-            new_effect.scaling_percent = Utils.ncl_curse_effect_value(
-                new_effect.scaling_percent,
-                effect_modifier,
-                curse_rule
-            )
+# ══════════════════════════════════════════ Methods ══════════════════════════════════════════ #
+func _apply_mgep_curse_rules(
+	effect: Effect,
+	curse_rules: Dictionary,
+	effect_modifier: float
+) -> void:
+	for field in curse_rules:
+		var current_value = effect.get(field)
+		var cursed_value: float = Utils.ncl_curse_effect_value(
+			float(current_value),
+			effect_modifier,
+			curse_rules[field]
+		)
+		if typeof(current_value) == TYPE_INT:
+			effect.set(field, int(cursed_value))
+		else:
+			effect.set(field, cursed_value)
 
-        new_effects.append(new_effect)
-    new_item_data.effects = new_effects
-    return new_item_data
-
-# ══════════════════════════════════════════ Method ══════════════════════════════════════════ #
 func has_effect_mgep(effects: Array) -> bool:
-    for effect in effects:
-        if is_effect_mgep(effect):
-            return true
-    return false
+	for effect in effects:
+		if is_effect_mgep(effect):
+			return true
+	return false
 
 func is_effect_mgep(effect: Effect) -> bool:
-    return (
-        effect.get_id().begins_with("mgep")
-        or effect.key.begins_with("mgep")
-        or effect.custom_key.begins_with("mgep")
-    )
+	return (
+		effect.get_id().begins_with("mgep")
+		or effect.key.begins_with("mgep")
+		or effect.custom_key.begins_with("mgep")
+	)
 
 func get_effect_rule_mgep(effect: Effect) -> Dictionary:
-    var rules_by_id: Dictionary = MGEP_EFFECT_RULES["id"]
-    var id: String = effect.get_id()
-    if rules_by_id.has(id):
-        return rules_by_id[id]
+	var rules_by_id: Dictionary = MGEP_EFFECT_RULES["id"]
+	var effect_id: String = effect.get_id()
+	if rules_by_id.has(effect_id):
+		return rules_by_id[effect_id]
 
-    var rules_by_key_hash: Dictionary = MGEP_EFFECT_RULES["key_hash"]
-    var key_hash: int = effect.key_hash
-    if rules_by_key_hash.has(key_hash):
-        return rules_by_key_hash[key_hash]
+	var rules_by_key_hash: Dictionary = MGEP_EFFECT_RULES["key_hash"]
+	if rules_by_key_hash.has(effect.key_hash):
+		return rules_by_key_hash[effect.key_hash]
 
-    var rules_by_custom_key_hash: Dictionary = MGEP_EFFECT_RULES["custom_key_hash"]
-    var custom_key_hash: int = effect.custom_key_hash
-    if rules_by_custom_key_hash.has(custom_key_hash):
-        return rules_by_custom_key_hash[custom_key_hash]
+	var rules_by_custom_key_hash: Dictionary = MGEP_EFFECT_RULES["custom_key_hash"]
+	if rules_by_custom_key_hash.has(effect.custom_key_hash):
+		return rules_by_custom_key_hash[effect.custom_key_hash]
 
-    return {}
+	return {}
 
 func get_effect_sign_mgep(effect: Effect, stage: String, default_sign: int) -> int:
-    return get_effect_rule_mgep(effect).get(stage, default_sign)
+	return get_effect_rule_mgep(effect).get(stage, default_sign)

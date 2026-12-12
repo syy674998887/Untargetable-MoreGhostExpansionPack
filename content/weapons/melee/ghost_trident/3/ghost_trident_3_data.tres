@@ -26,6 +26,7 @@ is_cursed = false
 curse_factor = 0.0
 is_meca = false
 is_mutant = false
+required_dlc_stat = "curse"
 weapon_id = "weapon_mgep_ghost_trident"
 type = 0
 sets = [ ExtResource( 3 ), ExtResource( 4 ) ]

@@ -48,10 +48,9 @@
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_wrench/3/ghost_wrench_3_data.tres" type="Resource" id=46]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_wrench/2/ghost_wrench_2_data.tres" type="Resource" id=47]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_sword/4/ghost_sword_4_data.tres" type="Resource" id=48]
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_trident/4/ghost_trident_4_data.tres" type="Resource" id=49]
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_trident/2/ghost_trident_2_data.tres" type="Resource" id=50]
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_trident/1/ghost_trident_data.tres" type="Resource" id=51]
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_trident/3/ghost_trident_3_data.tres" type="Resource" id=52]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/3/ghost_katana_3_data.tres" type="Resource" id=49]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/4/ghost_katana_4_data.tres" type="Resource" id=50]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/2/ghost_katana_2_data.tres" type="Resource" id=51]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_bow/4/ghost_bow_4_data.tres" type="Resource" id=53]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_bow/3/ghost_bow_3_data.tres" type="Resource" id=54]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_bow/2/ghost_bow_2_data.tres" type="Resource" id=55]
@@ -64,7 +63,8 @@
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/title_screen/content_set/mgep_logo.png" type="Texture" id=62]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/title_screen/content_set/mgep_ico.png" type="Texture" id=63]
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/stats/stat_trees.tres" type="Resource" id=64]
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/1/ghost_katana_data.tres" type="Resource" id=65]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_afterimage_effect.gd" type="Script" id=65]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/1/ghost_katana_data.tres" type="Resource" id=66]
 
 [resource]
 script = ExtResource( 1 )
@@ -84,7 +84,7 @@ items = [ ExtResource( 28 ) ]
 meca_items = [  ]
 mutant_items = [  ]
 evolution_items = [  ]
-weapons = [ ExtResource( 32 ), ExtResource( 31 ), ExtResource( 30 ), ExtResource( 29 ), ExtResource( 36 ), ExtResource( 35 ), ExtResource( 34 ), ExtResource( 33 ), ExtResource( 40 ), ExtResource( 39 ), ExtResource( 38 ), ExtResource( 37 ), ExtResource( 45 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 48 ), ExtResource( 51 ), ExtResource( 50 ), ExtResource( 52 ), ExtResource( 49 ), ExtResource( 42 ), ExtResource( 47 ), ExtResource( 46 ), ExtResource( 41 ), ExtResource( 56 ), ExtResource( 55 ), ExtResource( 54 ), ExtResource( 53 ), ExtResource( 22 ), ExtResource( 59 ), ExtResource( 58 ), ExtResource( 57 ), ExtResource( 18 ), ExtResource( 25 ), ExtResource( 17 ), ExtResource( 19 ), ExtResource( 21 ), ExtResource( 27 ), ExtResource( 16 ), ExtResource( 20 ), ExtResource( 15 ), ExtResource( 26 ), ExtResource( 24 ), ExtResource( 23 ), ExtResource( 65 ) ]
+weapons = [ ExtResource( 32 ), ExtResource( 31 ), ExtResource( 30 ), ExtResource( 29 ), ExtResource( 36 ), ExtResource( 35 ), ExtResource( 34 ), ExtResource( 33 ), ExtResource( 40 ), ExtResource( 39 ), ExtResource( 38 ), ExtResource( 37 ), ExtResource( 45 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 48 ), ExtResource( 42 ), ExtResource( 47 ), ExtResource( 46 ), ExtResource( 41 ), ExtResource( 56 ), ExtResource( 55 ), ExtResource( 54 ), ExtResource( 53 ), ExtResource( 22 ), ExtResource( 59 ), ExtResource( 58 ), ExtResource( 57 ), ExtResource( 18 ), ExtResource( 25 ), ExtResource( 17 ), ExtResource( 19 ), ExtResource( 21 ), ExtResource( 27 ), ExtResource( 16 ), ExtResource( 20 ), ExtResource( 15 ), ExtResource( 26 ), ExtResource( 24 ), ExtResource( 23 ), ExtResource( 66 ), ExtResource( 51 ), ExtResource( 49 ), ExtResource( 50 ) ]
 extra_starting_weapons = {
 "character_apprentice": [ "weapon_mgep_ghost_sword_1" ],
 "character_archaeologist": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_pistol_1" ],
@@ -101,7 +101,7 @@ extra_starting_weapons = {
 "character_caveman": [ "weapon_mgep_ghost_trident_1" ],
 "character_chef": [ "weapon_mgep_ghost_pruner_1" ],
 "character_chunky": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_wand_1" ],
-"character_crazy": [ "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_sword_1" ],
+"character_crazy": [ "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_katana_1" ],
 "character_creature": [ "weapon_mgep_ghost_sword_1" ],
 "character_cryptid": [ "weapon_mgep_ghost_spiky_shield_1" ],
 "character_curious": [ "weapon_mgep_ghost_wand_1" ],
@@ -119,15 +119,15 @@ extra_starting_weapons = {
 "character_fisherman": [ "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_pruner_1" ],
 "character_gangster": [ "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_pistol_1" ],
 "character_generalist": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_pistol_1" ],
-"character_ghost": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_wrench_1", "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_pistol_1", "weapon_mgep_ghost_rocket_launcher_1", "weapon_mgep_ghost_taser_1", "weapon_mgep_ghost_wand_1" ],
-"character_gladiator": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_spiky_shield_1" ],
+"character_ghost": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_wrench_1", "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_pistol_1", "weapon_mgep_ghost_rocket_launcher_1", "weapon_mgep_ghost_taser_1", "weapon_mgep_ghost_wand_1", "weapon_mgep_ghost_katana_1" ],
+"character_gladiator": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_katana_1" ],
 "character_glutton": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_rocket_launcher_1" ],
 "character_golem": [ "weapon_mgep_ghost_spiky_shield_1" ],
 "character_hiker": [ "weapon_mgep_ghost_jousting_lance_1" ],
 "character_hunter": [ "weapon_mgep_ghost_bow_1", "weapon_mgep_ghost_pistol_1" ],
 "character_jack": [ "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_bow_1" ],
 "character_king": [ "weapon_mgep_ghost_sword_2", "weapon_mgep_ghost_pistol_2" ],
-"character_knight": [ "weapon_mgep_ghost_sword_2", "weapon_mgep_ghost_spiky_shield_2" ],
+"character_knight": [ "weapon_mgep_ghost_sword_2", "weapon_mgep_ghost_spiky_shield_2", "weapon_mgep_ghost_katana_2" ],
 "character_lich": [ "weapon_mgep_ghost_pruner_1" ],
 "character_loud": [ "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_rocket_launcher_1" ],
 "character_lucky": [ "weapon_mgep_ghost_wand_1" ],
@@ -146,24 +146,24 @@ extra_starting_weapons = {
 "character_romantic": [ "weapon_mgep_ghost_trident_1" ],
 "character_sailor": [ "weapon_mgep_ghost_trident_2" ],
 "character_saver": [ "weapon_mgep_ghost_pruner_1" ],
-"character_sick": [ "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_pruner_1" ],
-"character_soldier": [ "weapon_mgep_ghost_pistol_1", "weapon_mgep_ghost_rocket_launcher_1" ],
+"character_sick": [ "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_katana_1" ],
+"character_soldier": [ "weapon_mgep_ghost_pistol_1", "weapon_mgep_ghost_rocket_launcher_1", "weapon_mgep_ghost_katana_1" ],
 "character_speedy": [ "weapon_mgep_ghost_jousting_lance_1" ],
 "character_streamer": [ "weapon_mgep_ghost_wrench_1" ],
 "character_survivor": [ "weapon_mgep_ghost_wand_1" ],
 "character_technomage": [ "weapon_mgep_ghost_taser_1", "weapon_mgep_ghost_wrench_1" ],
 "character_time_shifter": [ "weapon_mgep_ghost_jousting_lance_1" ],
 "character_vagabond": [ "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_wrench_1" ],
-"character_vampire": [ "weapon_mgep_ghost_trident_1" ],
+"character_vampire": [ "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_katana_1" ],
 "character_variant": [ "weapon_mgep_ghost_sword_1" ],
 "character_veteran": [ "weapon_mgep_ghost_rocket_launcher_1" ],
 "character_well_rounded": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_pistol_1" ],
 "character_wildling": [ "weapon_mgep_ghost_trident_1" ],
 "character_wounded": [ "weapon_mgep_ghost_pistol_1" ],
 "character_yztato_arsonist": [ "weapon_mgep_ghost_taser_1" ],
-"character_yztato_baseball_player": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_spiky_shield_1" ],
+"character_yztato_baseball_player": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_katana_1" ],
 "character_yztato_berserker": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_jousting_lance_1" ],
-"character_yztato_blade_dancer": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_trident_1" ],
+"character_yztato_blade_dancer": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_trident_1", "weapon_mgep_ghost_katana_1" ],
 "character_yztato_bomber": [  ],
 "character_yztato_chi_sword_wielder": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_jousting_lance_1" ],
 "character_yztato_fanatic": [ "weapon_mgep_ghost_taser_1", "weapon_mgep_ghost_wrench_1", "weapon_mgep_ghost_wand_1" ],
@@ -171,10 +171,10 @@ extra_starting_weapons = {
 "character_yztato_jiangchen": [ "weapon_mgep_ghost_pruner_1", "weapon_mgep_ghost_spiky_shield_1" ],
 "character_yztato_minotaur": [  ],
 "character_yztato_stitch_freak": [ "weapon_mgep_ghost_spiky_shield_1", "weapon_mgep_ghost_pruner_1" ],
-"character_yztato_sword_immortal": [ "weapon_mgep_ghost_sword_1" ],
+"character_yztato_sword_immortal": [ "weapon_mgep_ghost_sword_1", "weapon_mgep_ghost_katana_1" ],
 "character_yztato_xiake": [ "weapon_mgep_ghost_jousting_lance_1", "weapon_mgep_ghost_spiky_shield_1" ]
 }
-effects = [ ExtResource( 60 ), ExtResource( 61 ) ]
+effects = [ ExtResource( 60 ), ExtResource( 61 ), ExtResource( 65 ) ]
 consumables = [  ]
 upgrades = [  ]
 sets = [  ]
@@ -195,6 +195,7 @@ effect_keys_with_weapon_stats = [  ]
 translation_keys_needing_operator = {
 }
 translation_keys_needing_percent = {
+"effect_mgep_ghost_afterimage": [ 0, 1 ]
 }
 scene_effect_behaviors = [  ]
 enemy_effect_behaviors = [  ]
