@@ -1,4 +1,3 @@
-tool
 extends "res://effects/items/turret_effect.gd"
 
 # 幽魂扳手召唤炮塔所使用的结构（炮塔）效果。

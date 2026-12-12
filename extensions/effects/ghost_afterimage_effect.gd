@@ -1,4 +1,3 @@
-# azskills-mod: MoreGhostExpansionPack
 extends NullEffect
 
 export(Color) var slash_color: Color = Color("#6beaff")

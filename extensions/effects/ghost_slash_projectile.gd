@@ -1,4 +1,3 @@
-# azskills-mod: MoreGhostExpansionPack
 extends Hitbox
 
 const MGEP_CRESCENT_SEGMENTS: int = 24
