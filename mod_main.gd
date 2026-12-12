@@ -32,11 +32,12 @@ func install_script_extensions() -> void:
 		"weapon_service.gd",
 		# EFFECTS: gain_stat_when_killed_single_scaling[ 1/4 ]
 
+		"melee_weapon.gd",
+		# EFFECTS: gain_stat_when_killed_single_scaling[ 1/4 ] 
+		#	       ghost_afterimage
+
 		"entity_spawner.gd",
 		# EFFECTS: gain_stat_when_killed_single_scaling[ 2/4 ]
-
-		"melee_weapon.gd",
-		# EFFECTS: gain_stat_when_killed_single_scaling[ 3/4 ]
 
 		"ranged_weapon.gd",
 		# EFFECTS: gain_stat_when_killed_single_scaling[ 4/4 ]

@@ -27,7 +27,7 @@ content data → NewContentData.tres → Yoko-NewContentLoader → Brotato servi
 
 | Category | Location | Count |
 | :--- | :--- | :--- |
-| Melee weapons | `content/weapons/melee/` | 6 families × 4 tiers |
+| Melee weapons | `content/weapons/melee/` | 7 families × 4 tiers |
 | Ranged weapons | `content/weapons/ranged/` | 5 families × 4 tiers |
 | Items | `content/items/` | 1 (`ghost_tree`) |
 | Projectiles | `content/projectile/player/` | 3 |
@@ -44,6 +44,7 @@ Weapon families (each with four upgrade tiers):
 | Ghost Wrench | Ghost Taser |
 | Ghost Spiky Shield | Ghost Wand |
 | Ghost Jousting Lance | — |
+| Ghost Katana | |
 
 `NewContentData.tres` is the aggregate resource consumed by the loader. Item `ghost_tree` (幽魂树, tier 1) is registered through the standard item data schema.
 
@@ -69,6 +70,8 @@ The custom `mgep_gain_stat_when_killed_single_scaling` effect scales a stat when
 `mod_main.gd` is the runtime entry point and installs every extension above. `MGEPNewContent.gd` extends the loader's `NewContent.gd` base.
 
 Ghost Trident and Ghost Bow use scene-local `content/weapons/melee/ghost_melee_weapon.gd` and `content/weapons/ranged/ghost_ranged_weapon.gd`, inheriting the vanilla melee and ranged scripts respectively. Whenever the game switches to `custom_on_cooldown_sprite`, these scripts hide `Sprite/aura` and `outline_sprite` when present. Returning to the attack texture restores the aura and shows the outline only for upgraded weapons with weapon highlighting enabled. Highlight refreshes during cooldown keep the outline hidden. Ghost Trident retains its two short attack intervals before the third attack's long cooldown; Ghost Bow switches after each shot. The bow scene currently has neither optional visual node.
+
+Ghost Katana's flying afterimage and soul charge are implemented as the attachable `mgep_ghost_afterimage` Effect, registered in `NewContentData.tres` and mounted on all four Katana tiers. The shared `melee_weapon.gd` extension dispatches attacks and kills to the Effect. Each attack launches a pooled, crescent-shaped slash drawn from cached polygon geometry, with its forward-facing arc enlarged for visibility. Per-tier Effect resources set the normal slash damage (`value`), slash colors, speed, range, empowered cooldown, and soul cost; empowered damage is 50 percentage points above normal damage. The in-game description displays both damage ratios, cooldown, and soul cost. Cursing is a positive outcome for this Effect: it raises the damage ratio, lowers the empowered soul cost, and keeps the positive sign. Katana kills collect souls shown above the player. Once the cooldown is ready and enough souls are available, the next slash consumes the configured cost, changes color, and pierces enemies. Four reusable slash hitboxes avoid per-swing node creation; the counter animates its count, color, and scale on collection and spending.
 
 ## Installation
 
