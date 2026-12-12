@@ -1,5 +1,10 @@
 extends "res://weapons/melee/melee_weapon.gd"
 
+const MGEP_AFTERIMAGE_EFFECT_ID: String = "mgep_ghost_afterimage"
+const MGEP_AFTERIMAGE_LAUNCH_RATIO: float = 1.0 / 3.0
+const MGEP_AFTERIMAGE_MIN_DELAY: float = 0.05
+const MGEP_AFTERIMAGE_ORIGIN_OFFSET: float = 34.0
+
 # ══════════════════════════════════════════ Variables ══════════════════════════════════════════ #
 var _mgep_kill_count_scaling: Dictionary = {}
 var _mgep_afterimage_timer: Timer = null
@@ -8,36 +13,48 @@ var _mgep_pending_afterimage_data: Dictionary = {}
 # ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
 func on_killed_something(_thing_killed: Node, hitbox: Hitbox) -> void:
 	.on_killed_something(_thing_killed, hitbox)
+	_mgep_apply_kill_count_scaling()
+	_mgep_notify_afterimage_effects("mgep_handle_weapon_kill")
+
+func shoot() -> void:
+	var afterimage_effects: Array = _mgep_get_afterimage_effects()
+	if afterimage_effects.empty():
+		.shoot()
+		return
+	.shoot()
+	_mgep_schedule_afterimage(afterimage_effects)
+
+# ══════════════════════════════════════════ Helpers ══════════════════════════════════════════ #
+
+func _mgep_setup_afterimage_timer() -> void:
+	_mgep_afterimage_timer = Timer.new()
+	_mgep_afterimage_timer.name = "MGEPAfterimageLaunch"
+	_mgep_afterimage_timer.one_shot = true
+	_mgep_afterimage_timer.connect("timeout", self, "mgep_on_afterimage_launch")
+	add_child(_mgep_afterimage_timer)
+
+func _mgep_apply_kill_count_scaling() -> void:
 	WeaponService.mg_gain_stat_when_killed_scaling_single(
 		effects,
 		_mgep_kill_count_scaling,
 		_parent,
 		player_index
 	)
-	for effect in effects:
-		if effect.get_id() == "mgep_ghost_afterimage":
-			effect.mgep_handle_weapon_kill(self)
 
-func _ready() -> void:
-	_mgep_afterimage_timer = Timer.new()
-	_mgep_afterimage_timer.name = "MGEPAfterimageAttackEnd"
-	_mgep_afterimage_timer.wait_time = 0.03
-	_mgep_afterimage_timer.connect("timeout", self, "mgep_on_afterimage_timer_timeout")
-	add_child(_mgep_afterimage_timer)
-
-func shoot() -> void:
+func _mgep_get_afterimage_effects() -> Array:
 	var afterimage_effects: Array = []
 	for effect in effects:
-		if effect.get_id() == "mgep_ghost_afterimage":
+		if effect.get_id() == MGEP_AFTERIMAGE_EFFECT_ID:
 			afterimage_effects.append(effect)
-	if afterimage_effects.empty():
-		.shoot()
-		return
+	return afterimage_effects
 
-	.shoot()
-	var slash_direction: Vector2 = Vector2.RIGHT.rotated(rotation).normalized()
-	var effect_attack_data: Dictionary = {
-		"origin": _parent.global_position + slash_direction * 34.0,
+func _mgep_notify_afterimage_effects(method: String) -> void:
+	for effect in effects:
+		if effect.get_id() == MGEP_AFTERIMAGE_EFFECT_ID:
+			effect.call(method, self)
+
+func _mgep_build_afterimage_attack_data(slash_direction: Vector2) -> Dictionary:
+	return {
 		"direction": slash_direction,
 		"damage": _hitbox.damage,
 		"scaling_stats": _hitbox.scaling_stats,
@@ -54,18 +71,34 @@ func shoot() -> void:
 		"damage_tracking_key_hash": _hitbox.damage_tracking_key_hash,
 		"effects": effects
 	}
-	_mgep_pending_afterimage_data = effect_attack_data
+
+func _mgep_schedule_afterimage(afterimage_effects: Array) -> void:
+	if not is_instance_valid(_mgep_afterimage_timer):
+		_mgep_setup_afterimage_timer()
+	var slash_direction: Vector2 = Vector2.RIGHT.rotated(rotation).normalized()
+	_mgep_pending_afterimage_data = _mgep_build_afterimage_attack_data(slash_direction)
 	for effect in afterimage_effects:
 		effect.mgep_bind_weapon(self)
-		_mgep_pending_afterimage_data["afterimage_effects"] = afterimage_effects
-	_mgep_afterimage_timer.start()
+	_mgep_pending_afterimage_data["afterimage_effects"] = afterimage_effects
+	var launch_delay: float = max(MGEP_AFTERIMAGE_MIN_DELAY, _current_cooldown * MGEP_AFTERIMAGE_LAUNCH_RATIO / 60.0)
+	_mgep_afterimage_timer.start(launch_delay)
 
-func mgep_on_afterimage_timer_timeout() -> void:
-	if _is_shooting:
+func mgep_on_afterimage_launch() -> void:
+	if _mgep_pending_afterimage_data.empty():
 		return
-	_mgep_afterimage_timer.stop()
+	if not is_instance_valid(_parent):
+		_mgep_pending_afterimage_data.clear()
+		return
+	_mgep_update_afterimage_origin()
+	_mgep_emit_afterimage_slashes()
+	_mgep_pending_afterimage_data.clear()
+
+func _mgep_update_afterimage_origin() -> void:
+	var slash_direction: Vector2 = _mgep_pending_afterimage_data.get("direction", Vector2.RIGHT)
+	_mgep_pending_afterimage_data["origin"] = _parent.global_position + slash_direction * MGEP_AFTERIMAGE_ORIGIN_OFFSET
+
+func _mgep_emit_afterimage_slashes() -> void:
 	var afterimage_effects: Array = _mgep_pending_afterimage_data.get("afterimage_effects", [])
 	for effect in afterimage_effects:
 		if is_instance_valid(effect):
 			effect.mgep_handle_weapon_shoot(_mgep_pending_afterimage_data)
-	_mgep_pending_afterimage_data.clear()

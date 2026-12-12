@@ -3,7 +3,7 @@ extends NullEffect
 
 export(Color) var slash_color: Color = Color("#6beaff")
 export(Color) var empowered_slash_color: Color = Color("#d984ff")
-export(float, 0.1, 60.0) var empowered_cooldown: float = 5.0
+export(float, 0.1, 60.0) var empowered_cooldown: float = 2.8
 export(int, 1, 99) var empowered_soul_cost: int = 13
 export(float, 0.01, 2.0) var slash_speed: float = 680.0
 export(float, 100.0, 2000.0) var slash_distance: float = 620.0
@@ -17,6 +17,7 @@ var _mgep_next_slash_slot: int = 0
 var _mgep_slashes: Array = []
 var _mgep_weapon: Weapon = null
 var _mgep_shared_state: Dictionary = {}
+var _mgep_next_empowered_at_msec: int = 0
 
 # ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 
@@ -66,6 +67,7 @@ func mgep_reset_runtime_state() -> void:
 	_mgep_slashes = []
 	_mgep_weapon = null
 	_mgep_shared_state = {}
+	_mgep_next_empowered_at_msec = 0
 
 func mgep_set_displayed_soul_count(value: float) -> void:
 	if _mgep_shared_state.empty():
@@ -73,7 +75,9 @@ func mgep_set_displayed_soul_count(value: float) -> void:
 	_mgep_shared_state["displayed_soul_count"] = value
 	var soul_label = _mgep_shared_state.get("label")
 	if is_instance_valid(soul_label):
-		soul_label.text = str(int(round(value)))
+		var displayed_text: String = str(int(round(value)))
+		if soul_label.text != displayed_text:
+			soul_label.text = displayed_text
 
 func mgep_get_slash_damage_ratio() -> float:
 	return float(max(1, value)) / 100.0
@@ -89,7 +93,6 @@ func mgep_bind_weapon(weapon: Weapon) -> void:
 	if not player.has_meta("mgep_ghost_soul_state"):
 		player.set_meta("mgep_ghost_soul_state", {
 			"soul_count": 0,
-			"ready_at": OS.get_ticks_msec() + int(max(0.1, empowered_cooldown) * 1000.0),
 			"effects": [],
 			"displayed_soul_count": 0.0,
 			"indicator": null,
@@ -99,6 +102,8 @@ func mgep_bind_weapon(weapon: Weapon) -> void:
 			"hide_timer": null
 		})
 	_mgep_shared_state = player.get_meta("mgep_ghost_soul_state")
+	if _mgep_next_empowered_at_msec == 0:
+		_mgep_next_empowered_at_msec = OS.get_ticks_msec() + int(max(0.1, empowered_cooldown) * 1000.0)
 	if not _mgep_shared_state["effects"].has(self):
 		_mgep_shared_state["effects"].append(self)
 	if not weapon.is_connected("tree_exiting", self, "mgep_on_weapon_tree_exiting"):
@@ -117,13 +122,14 @@ func mgep_handle_weapon_shoot(attack_data: Dictionary) -> void:
 	if not is_instance_valid(_mgep_weapon):
 		return
 	var soul_count: int = _mgep_shared_state["soul_count"]
-	var is_empowered: bool = OS.get_ticks_msec() >= _mgep_shared_state["ready_at"] and soul_count >= max(1, empowered_soul_cost)
+	var is_empowered: bool = OS.get_ticks_msec() >= _mgep_next_empowered_at_msec and soul_count >= max(1, empowered_soul_cost)
 	var slash_tint: Color = empowered_slash_color if is_empowered else slash_color
 	var damage_ratio: float = mgep_get_empowered_damage_ratio() if is_empowered else mgep_get_slash_damage_ratio()
+	var launch_distance: float = 0.0 if is_empowered else slash_distance
 	if is_empowered:
 		var previous_soul_count: int = _mgep_shared_state["soul_count"]
 		_mgep_shared_state["soul_count"] -= max(1, empowered_soul_cost)
-		_mgep_shared_state["ready_at"] = OS.get_ticks_msec() + int(max(0.1, empowered_cooldown) * 1000.0)
+		_mgep_next_empowered_at_msec = OS.get_ticks_msec() + int(max(0.1, empowered_cooldown) * 1000.0)
 		mgep_update_soul_indicator(previous_soul_count, true)
 
 	var slot_index: int = _mgep_next_slash_slot
@@ -135,16 +141,18 @@ func mgep_handle_weapon_shoot(attack_data: Dictionary) -> void:
 		slash_tint,
 		damage_ratio,
 		slash_speed,
-		slash_distance
+		launch_distance
 	)
 
 func mgep_create_slash_pool() -> void:
+	if not _mgep_slashes.empty():
+		return
 	var scene: Node = Utils.get_scene_node()
 	for slot_index in range(MGEP_SLASH_POOL_SIZE):
 		var slash = MGEP_SLASH_PROJECTILE.new()
 		slash.name = "MGEPGhostSlash%d" % slot_index
-		scene.add_effect(slash)
 		slash.mgep_initialize(_mgep_weapon)
+		scene.add_effect(slash)
 		_mgep_slashes.append(slash)
 
 func mgep_create_soul_indicator() -> void:
@@ -169,7 +177,7 @@ func mgep_create_soul_indicator() -> void:
 	soul_label.rect_size = Vector2(48.0, 30.0)
 	soul_label.align = Label.ALIGN_LEFT
 	soul_label.valign = Label.VALIGN_CENTER
-	soul_label.add_font_override("font", MGEP_SOUL_FONT.duplicate())
+	soul_label.add_font_override("font", MGEP_SOUL_FONT)
 	soul_label.add_color_override("font_color", Color("#e8fcff"))
 	soul_label.rect_pivot_offset = Vector2(12.0, 15.0)
 	indicator.add_child(soul_label)
@@ -273,6 +281,14 @@ func mgep_has_active_effect_weapon() -> bool:
 			return true
 	return false
 
+func mgep_clear_slash_pool() -> void:
+	for slash in _mgep_slashes:
+		if is_instance_valid(slash):
+			slash.mgep_deactivate()
+			slash.queue_free()
+	_mgep_slashes.clear()
+	_mgep_next_slash_slot = 0
+
 # ══════════════════════════════════════════ Signals ══════════════════════════════════════════ #
 
 func mgep_on_indicator_hide_timeout() -> void:
@@ -285,4 +301,7 @@ func mgep_on_indicator_hide_timeout() -> void:
 
 func mgep_on_weapon_tree_exiting(weapon: Weapon) -> void:
 	if weapon == _mgep_weapon:
+		mgep_clear_slash_pool()
+		_mgep_shared_state["effects"].erase(self)
+		_mgep_weapon = null
 		call_deferred("mgep_refresh_indicator_visibility")
