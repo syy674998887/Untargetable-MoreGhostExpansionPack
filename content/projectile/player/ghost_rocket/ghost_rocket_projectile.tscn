@@ -4,10 +4,10 @@
 [ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/projectile/player/ghost_rocket/ghost_rocket_projectile.webp" type="Texture" id=2]
 [ext_resource path="res://projectiles/player_projectile.gd" type="Script" id=3]
 
-[sub_resource type="CircleShape2D" id=1]
-radius = 44.0
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 39, 10.5 )
 
-[node name="RocketProjectile" type="Node2D"]
+[node name="GhostRocketProjectile" type="Node2D"]
 script = ExtResource( 3 )
 
 [node name="Sprite" type="Sprite" parent="."]
@@ -20,7 +20,7 @@ unique_name_in_owner = true
 collision_layer = 8
 
 [node name="Collision" parent="Hitbox" index="0"]
-position = Vector2( 21, 0 )
+position = Vector2( 32, -1.5 )
 shape = SubResource( 1 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
