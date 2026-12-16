@@ -6,17 +6,18 @@ const MOD_DIR = "Untargetable-MoreGhostExpansionPack/"
 var dir: String = ""
 var ext_dir: String = ""
 
-# ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 func _init():
 	dir = ModLoaderMod.get_unpacked_dir() + MOD_DIR
 	ext_dir = dir + "extensions/"
 
 	# Add extensions
-	install_script_extensions()
+	mgep_install_script_extensions()
 
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
-func install_script_extensions() -> void:
+func mgep_install_script_extensions() -> void:
 	var extensions: Array = [
+		"dlc_2_data.gd",
 		"turret.gd",
 		# WEAPONS: ghost_wrench[ 1/2 ]
 

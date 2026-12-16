@@ -6,7 +6,7 @@
 
 ## ID、等级与武器机制
 
-下表是本 Mod 现有武器，不新增武器。配置使用完整字符串 `my_id`：`weapon_mgep_ghost_<族名>_<等级>`；下文“幽魂剑 I”即 `weapon_mgep_ghost_sword_1`。资源 `tier` 从 0 开始，后缀 `_1` 是 I 级（`tier = 0`），`_2` 是 II 级（`tier = 1`）。国王、骑士、矮人、水手沿用原始 II 级开局，其余用 I 级；没有 III、IV 级初始选项。
+下表是本 Mod 现有武器，不新增武器。配置使用完整字符串 `my_id`：通常为 `weapon_mgep_ghost_<族名>_<等级>`，幽魂弹弓例外，使用 `weapon_ghost_slingshot_<等级>`；下文“幽魂剑 I”即 `weapon_mgep_ghost_sword_1`。资源 `tier` 从 0 开始，后缀 `_1` 是 I 级（`tier = 0`），`_2` 是 II 级（`tier = 1`）。国王、骑士、矮人、水手沿用原始 II 级开局，其余用 I 级；没有 III、IV 级初始选项。
 
 | 名称 / 族名 | 类型和套装（全部另有幽魂套装） | 实际机制与取舍 |
 | --- | --- | --- |
@@ -22,6 +22,19 @@
 | 幽魂电击枪 / `taser` | 远程、火焰 | 元素 + 工程缩放，减速，击杀增加元素；不生成构筑物，不能把火焰套装等同于自带燃烧。 |
 | 幽魂魔杖 / `wand` | 远程 | 幸运缩放，弹射、击退，击杀增加幸运；不按元素缩放。 |
 | 幽魂太刀 / `katana` | 近战、刀剑 | 近战伤害 + 攻速缩放，快速单发挥击；击杀增加攻速。攻速越高收益越大，但依赖持续击杀积累。 |
+| 幽魂弹弓 / `slingshot` | 远程、原始 | 60% 远程伤害缩放，I 级自带一次弹射；每击杀 27 个敌人增加 1 点弹射伤害，高等级降低击杀门槛。不是幸运缩放，也不是暴击成长武器。 |
+
+## 幽魂弹弓补充配置
+
+下文逐角色表保留原有选项及其依据；本节列出的 29 个角色在这些选项之外，再增加幽魂弹弓 I（`weapon_ghost_slingshot_1`）。28 个角色依据其实际 `starting_weapons` 中已有原版弹弓 I 的引用配置；幽灵另因幽魂套装完整覆盖而加入。其他角色、YzTato 配置和原有等级均不变。
+
+| 角色来源 | 增加幽魂弹弓 I 的角色 ID（省略 `character_` 前缀） |
+| --- | --- |
+| 原版（18 个原生弹弓角色 + 幽灵） | `apprentice`、`baby`、`farmer`、`fisherman`、`generalist`、`golem`、`lich`、`loud`、`lucky`、`multitasker`、`one_arm`、`ranger`、`renegade`、`sick`、`streamer`、`well_rounded`、`wildling`、`wounded`、`ghost` |
+| DLC1（6 个） | `buccaneer`、`builder`、`captain`、`curious`、`druid`、`romantic` |
+| DLC2（4 个） | `archaeologist`、`poacher`、`survivor`、`variant` |
+
+弹射及击杀弹射伤害成长提供另一条远程清群路线，不将原生弹弓的可选性解释为本武器一定适合角色主属性。例如幸运星和德鲁伊的幸运不参与它的伤害缩放；建造者的工程也不参与，但它不生成构筑物；独臂仍只有一个槽位；野人可利用原始套装且 I 级低于其最高 II 级限制。幽灵的幽魂武器选项因此覆盖全部 13 个族，三近三远及其他原生限制仍然有效。
 
 ## 原版：50 个角色
 

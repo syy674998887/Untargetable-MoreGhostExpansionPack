@@ -28,9 +28,9 @@ content data → NewContentData.tres → Yoko-NewContentLoader → Brotato servi
 | Category | Location | Count |
 | :--- | :--- | :--- |
 | Melee weapons | `content/weapons/melee/` | 7 families × 4 tiers |
-| Ranged weapons | `content/weapons/ranged/` | 5 families × 4 tiers |
+| Ranged weapons | `content/weapons/ranged/` | 6 families × 4 tiers |
 | Items | `content/items/` | 1 (`ghost_tree`) |
-| Projectiles | `content/projectile/player/` | 3 |
+| Projectiles | `content/projectile/player/` | 4 |
 | Particles | `content/particles/` | 1 |
 | Localization | `translations/` | 13 languages |
 
@@ -43,12 +43,14 @@ Weapon families (each with four upgrade tiers):
 | Ghost Trident | Ghost Rocket Launcher |
 | Ghost Wrench | Ghost Taser |
 | Ghost Spiky Shield | Ghost Wand |
-| Ghost Jousting Lance | — |
+| Ghost Jousting Lance | Ghost Slingshot |
 | Ghost Katana | |
 
 `NewContentData.tres` is the aggregate resource consumed by the loader. Item `ghost_tree` (幽魂树, tier 1) is registered through the standard item data schema.
 
 The pack also supplies character-specific starting weapon choices through NCL's `extra_starting_weapons`, covering 50 base-game, 14 DLC1 and 10 DLC2 characters. Bull and Beast Master retain their native no-weapons rule; the other 72 characters receive additional choices. Vanilla character resources are unchanged. See the [per-character selection rationale and restrictions (简体中文)](docs/STARTING_WEAPONS.zh-CN.md).
+
+Ghost Slingshot I is an additional choice for all 28 official characters whose native starting weapons include Slingshot I, plus Ghost. Its actual ID is `weapon_ghost_slingshot_1`, without the `mgep` segment. Existing choices and character restrictions remain unchanged.
 
 ## Runtime model
 
@@ -63,9 +65,12 @@ Runtime extensions stay organized around the system that owns the behavior:
 | Weapon services | `weapon_service.gd` |
 | Spawning | `entity_spawner.gd` |
 | Shared helpers | `utils.gd` |
+| Mutation copy eligibility | `dlc_2_data.gd` |
 | Custom effects | `extensions/effects/` |
 
 The custom `mgep_gain_stat_when_killed_single_scaling` effect scales a stat when enemies are killed and is implemented cooperatively across `weapon_service.gd`, `entity_spawner.gd`, `melee_weapon.gd` and `ranged_weapon.gd`.
+
+The DLC2 extension excludes this effect by its effect ID at the shared mutation-copy eligibility check. This covers both the inventory-wide candidate pool and direct item-to-tumor copying, including cursed effects. Ordinary resource duplication, cursing, and other effects' native mutation rules remain unchanged.
 
 `mod_main.gd` is the runtime entry point and installs every extension above. `MGEPNewContent.gd` extends the loader's `NewContent.gd` base.
 

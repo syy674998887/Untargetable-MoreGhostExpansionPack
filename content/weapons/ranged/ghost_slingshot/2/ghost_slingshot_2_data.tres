@@ -1,0 +1,36 @@
+[gd_resource type="Resource" load_steps=10 format=2]
+
+[ext_resource path="res://items/sets/ethereal/ethereal_set_data.tres" type="Resource" id=1]
+[ext_resource path="res://items/sets/primitive/primitive_set_data.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_slingshot/ghost_slingshot.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_slingshot/2/ghost_slingshot_2_stats.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_slingshot/3/ghost_slingshot_3_data.tres" type="Resource" id=6]
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=7]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_slingshot/ghost_slingshot_icon.webp" type="Texture" id=8]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_slingshot/2/ghost_slingshot_2_effect.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/ranged/ghost_slingshot/bounce_damage_cap_breaker_effect.tres" type="Resource" id=10]
+
+[resource]
+script = ExtResource( 7 )
+my_id = "weapon_ghost_slingshot_2"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 8 )
+name = "WEAPON_GHOST_SLINGSHOT"
+tier = 1
+value = 36
+effects = [ ExtResource( 9 ), ExtResource( 10 ) ]
+tracking_text = "stats_gained"
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+required_dlc_stat = ""
+weapon_id = "weapon_ghost_slingshot"
+type = 1
+sets = [ ExtResource( 2 ), ExtResource( 1 ) ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )
+upgrades_into = ExtResource( 6 )
