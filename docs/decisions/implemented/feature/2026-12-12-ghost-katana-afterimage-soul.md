@@ -1,39 +1,52 @@
-# Ghost Katana afterimage and soul charge
+# Agent Note: 幽魂太刀虚影与灵魂充能
 
-- **Status:** Implemented
-- **Date:** 2026-12-12
-- **Scope:** `weapon_mgep_ghost_katana`
+Status: implemented
 
-## Decision
+## 问题
 
-Give each Ghost Katana attack a flying, crescent-shaped slash that travels forward from the player, with its convex arc facing the direction of travel. The regular slash uses its configured color and the tier's `value` as its damage ratio, stops after its first hit, and does not grow while traveling. When its cooldown is ready and enough souls are stored, the next slash consumes the configured soul cost, changes color, deals 50 percentage points more damage than the regular slash, pierces targets, and grows continuously with travel distance until vanilla's map-boundary cleanup removes it. Empowered slash cooldowns range from 2.8 seconds at tier I to 2.2 seconds at tier IV. The Effect description shows normal and empowered damage, cooldown, and soul cost; the CSV text leaves `{0}` and `{1}` without a literal `%`, and `NewContentData.tres` lists them under `translation_keys_needing_percent` (`"effect_mgep_ghost_afterimage": [ 0, 1 ]`), which `NewContent.gd` merges into `Text.keys_needing_percent` so the game appends the percent sign. Cursing is treated as a positive outcome: the Effect keeps `Sign.POSITIVE` before and after cursing, so vanilla curse processing increases the damage `value` once. The custom rule only divides the empowered soul cost using `Utils.ncl_curse_effect_value()` with `is_negative: true` (never below 1); it must not boost `value` a second time.
+日期：2026-12-12。适用范围：`weapon_mgep_ghost_katana`。
 
-Katana kills add one soul to the player's reserve, shown in an animated counter above the player. Each weapon's Effect instance tracks its own empowered cooldown; the timer runs between empowered slashes and is reset only when one is actually fired. Once the timer is ready, every shot checks the reserve: enough souls produces an empowered slash, while too few souls produces a normal slash without restarting the timer, so the next shot becomes empowered as soon as the reserve is sufficient. An empowered shot consumes the cost, changes to the configured empowered color, and pierces enemies. Each tier has an independent Effect resource: damage values rise from 35% to 70%, empowered cooldown falls from 2.8 to 2.2 seconds, and the empowered slash's soul cost falls from 13 to 10. Slash colors, cooldown, soul cost, speed, and regular slash range are editable per tier. The crescent uses cached polygon geometry and pooled hitboxes to avoid rebuilding shape data or creating nodes on each attack. The counter pulses teal when souls are collected and amber when they are spent, with a larger scale bounce while the visible count animates from its old value to the new one.
+幽魂太刀需要在普通攻击之外提供可储存灵魂并强化下一次斩击的玩法。实现还需控制斩击对象的创建与回收开销，让多个武器实例的冷却和共享灵魂储备按预期工作，并保留命中追踪、生命偷取、暴击反馈和击杀归属等武器行为。
 
-The slash launches from a one-shot signal, not a poll loop. `shoot()` schedules a one-shot `Timer` for one third of the weapon's current cooldown (`_current_cooldown`, in frames at 60 fps, clamped to at least 0.05 s). When the timer times out, the slash fires with its origin recomputed from the player's current position, so the crescent starts where the player is now rather than where the swing began; its direction stays the attack direction captured at swing start.
+## 决策
 
-## Performance and implementation
+幽魂太刀每次攻击都会从玩家当前所在位置发射一道沿攻击方向飞行的新月形斩击，弧形外侧朝向移动方向。普通斩击使用配置颜色和该品阶的 `value` 伤害比例，命中首个目标后停止，飞行时不扩大。当强化冷却就绪且灵魂储备足够时，下一道斩击消耗配置的灵魂数量、切换颜色、获得额外 50 个百分点的伤害比例、穿透目标，并随飞行距离持续扩大，直至由原版地图边界清理逻辑移除；冷却未就绪或灵魂不足时发射普通斩击。灵魂不足不会重置强化冷却，因此储备足够后的下一次攻击即可强化。强化冷却从 I 阶的 2.8 秒逐步缩短至 IV 阶的 2.2 秒。
 
-- A four-slot pool pre-creates slash hitboxes with layered polygon drawing; slots are reused rather than spawning nodes for each attack. No per-frame target scans are used.
-- Immutable crescent vertex arrays and the collision shape are shared across all slash instances. Each instance retains its own transform, tint, hit history, damage arguments, and collision node. Geometry resolution, layer opacity, edge antialiasing, and collision extents are unchanged.
-- Inactive pooled slashes disable physics processing. Launches reuse each hitbox's existing argument object and request new drawing commands only when its tint changes. Flight transforms and opacity still update at the original physics frequency.
-- The launch timer is created only for weapons using the afterimage Effect. Soul indicators share the existing font resource, and the animated label changes text only when its rounded integer changes. Weapon exit releases its slash pool and removes the Effect from the player's shared registry.
-- The slash hitbox uses a compact rectangular area and the weapon's attack metadata. Per-hit callbacks retain weapon damage tracking, lifesteal, critical feedback, and kill attribution.
-- The effect uses no `_process` loop, target-list scans, particle emitters, or shaders. Hitboxes are disabled outside their short sweep windows.
-- Afterimage logic and tuning live in the attachable `mgep_ghost_afterimage` Effect. Its curse rule raises the damage ratio and lowers the empowered soul cost, and it stays a positive-sign Effect after cursing. Each Katana tier mounts its own Effect resource so the damage, cooldown, and soul cost progress with upgrades. The shared `melee_weapon.gd` extension dispatches attacks and kills; the Katana scene uses the existing shared Ghost melee script.
+斩击说明显示普通与强化伤害比例、冷却和灵魂消耗。CSV 中 `{0}` 与 `{1}` 不写百分号；`NewContentData.tres` 将它们登记在 `translation_keys_needing_percent`（`"effect_mgep_ghost_katana_slash": [ 0, 1 ]`），由 `NewContent.gd` 合并到 `Text.keys_needing_percent`，再由游戏补上百分号。
 
-## Verification limits
+诅咒对该效果按正面效果处理。效果在诅咒前后都保持 `Sign.POSITIVE`，让原版诅咒流程只提升一次伤害 `value`。自定义规则使用 `Utils.ncl_curse_effect_value()` 并设置 `is_negative: true` 来降低强化灵魂消耗，最低为 1；该规则不再额外提升 `value`。
 
-An isolated benchmark on Godot `3.7.dev1.official.0a9011743`, GLES2 / Intel Iris Xe, compared the implementation immediately before these allocation optimizations with the optimized script. Three fresh processes per version created 1,000 slash instances and exercised 20,000 launches; timings below are medians. The Hitbox and game services were stubbed, so these figures measure the isolated implementation rather than Brotato frame rate or whole-game memory.
+太刀每次击杀目标会给玩家增加一个灵魂，显示在玩家共用的计数栏中。每个武器效果实例单独记录强化冷却，灵魂储备则由玩家共享。计时器在两次强化斩击之间计时，且只在实际发射强化斩击时重置。每个品阶使用独立效果资源：伤害比例从 35% 增至 70%，强化冷却从 2.8 秒降至 2.2 秒，强化斩击消耗从 13 个灵魂降至 10 个。斩击颜色、冷却、灵魂消耗、速度和普通斩击距离都可按品阶配置。
 
-| Measurement | Before | After |
+斩击由一次性信号触发，不使用轮询。`shoot()` 根据武器当前冷却 `_current_cooldown`（以每秒 60 帧计）创建一次性 `Timer`，延迟为当前冷却的三分之一，最短 0.05 秒。计时器到期后，斩击起点更新为玩家当时的位置；攻击方向则保持本次攻击开始时记录的方向。
+
+每个玩家的灵魂计数和武器虚影储备共用一个 HUD 面板，布局接入玩家原生 `VBoxContainer`，让容器负责为其他基于容器的 HUD 内容分配位置。该方案替代固定的角色头顶坐标，避免与其他 Mod 添加的角色计数器重叠；代价是计数器不再紧贴角色。数值立即更新，颜色和缩放动画分别播放，计数为零的行仍保留布局空间。其他 Mod 通过绝对屏幕坐标绘制的覆盖层不属于此布局约定。详见[当前计数栏行为](../../../STARTING_WEAPONS.zh-CN.md#战斗-hud-计数栏)。
+
+## 备选方案
+
+原记录未记载其他备选方案。
+
+## 影响与验证
+
+- 使用四个预建斩击 Hitbox 组成对象池，以分层多边形绘制斩击；重复攻击复用 Hitbox，避免每次攻击新建节点，不进行逐帧目标扫描。新月形几何顶点数组和碰撞形状在斩击实例间共享；每个实例独立保存变换、颜色、命中记录、伤害参数和碰撞节点。几何精度、图层透明度、边缘抗锯齿和碰撞范围保持不变。
+- 非活动斩击会停止物理处理。启动时复用现有参数对象；仅在颜色改变时提交新的绘图命令。飞行期间的变换和透明度仍按原物理频率更新。攻击计时器只在武器带有相应效果时创建。
+- 斩击使用紧凑矩形碰撞区域和武器攻击元数据。每次命中仍执行武器伤害追踪、生命偷取、暴击反馈和击杀归属。效果不使用 `_process` 循环、目标列表扫描、粒子发射器或着色器；斩击离开短暂挥击窗口后会禁用 Hitbox。
+- 计数 HUD 行共用现有字体资源，数值变化时才更新，并在一帧内合并动画请求。武器退出时释放斩击池并从玩家共享登记中移除效果；最后一把太刀退出后移除灵魂行，玩家退出时释放其面板。
+- 太刀斩击逻辑和调参位于可挂载的 `mgep_ghost_katana_slash` 效果中。各品阶挂载各自的效果资源，使伤害、冷却和灵魂消耗随升级变化。共用的 `melee_weapon.gd` 扩展转发太刀攻击和击杀事件；太刀场景使用现有的幽魂近战共用脚本。
+- 后续性能优化保持碰撞和动画行为不变。武器在绑定效果后缓存最大的共享进度增量，成功命中时无需再遍历所有效果。活动虚影使用空闲栈复用已结束的实例；对象池保持弹性，因为每个活动实例都拥有实际碰撞形状，且可能同时参与伤害判定。
+- 虚影动画的阶段边界和淡出时长在每次启动时计算一次。仅当精灵翻转状态、击退方向或静态着色器参数变化时才写入；动画时间、缩放、透明度、着色器动画状态和碰撞窗口仍在物理回调中更新，以保持原有时序。畸变的两个通道共用配对噪声采样，溶解效果仍使用独立采样。
+- HUD 将进度视为脏数据。相同显示值不会唤醒处理；进度更新不会在每次命中时立即请求重绘。现有 0.1 秒刷新周期会显示最新值，并在命中停止后保留最终更新。
+
+隔离基准使用引擎版本 `3.7.dev1.official.0a9011743`、GLES2 和 Intel Iris Xe，对比分配优化前后的实现。每个版本在三个全新进程中创建 1,000 个斩击实例并执行 20,000 次启动，下表取中位数。测试使用桩替代 Hitbox 和游戏服务，因此数据反映隔离实现，不代表 Brotato 的实际帧率或整局内存：
+
+| 测量项 | 优化前 | 优化后 |
 | --- | ---: | ---: |
-| Initialize 1,000 instances | 123,649 us | 20,807 us |
-| Retained static allocation for those instances | 11,303,296 bytes | 9,197,008 bytes |
-| Physics callbacks per idle tick | 1,000 | 0 |
-| 20,000 launches | 143,257 us | 115,467 us |
-| 20,000 active flight steps | 19,108 us | 19,586 us |
+| 初始化 1,000 个实例 | 123,649 微秒 | 20,807 微秒 |
+| 这些实例保留的静态分配 | 11,303,296 字节 | 9,197,008 字节 |
+| 空闲物理帧的回调数 | 1,000 | 0 |
+| 20,000 次启动 | 143,257 微秒 | 115,467 微秒 |
+| 20,000 次活动飞行步进 | 19,108 微秒 | 19,586 微秒 |
 
-Initialization is approximately 5.94 times faster, retained allocation falls by 18.63%, and launch time falls by 19.40%; active-flight timing is approximately unchanged. These measurements do not establish 100-times overall speed or 99% overall memory savings. All 150 crescent vertices match exactly. Six offscreen frame comparisons (regular and empowered slashes at 10, 150, and 580 units of travel) are pixel-identical between versions.
+初始化速度约提升 5.94 倍，保留分配减少 18.63%，启动耗时减少 19.40%；活动飞行耗时基本不变。上述数据不代表整体性能提升 100 倍或整体内存节省 99%。全部 150 个新月顶点完全一致；普通与强化斩击在飞行 10、150、580 单位处共六组离屏帧对比均逐像素相同。
 
-Godot 3.6 static validation passes for the three changed scripts with zero errors or warnings. The full 1,976-file scan reports 174 errors and 76 warnings elsewhere in the project; it is not a clean full-project pass. The isolated Godot 3.7 run parses and executes the actual slash scripts with stubbed game dependencies. A separate Effect harness stubs indicator rendering and external services, and verifies independent weapon cooldowns, readiness retained when souls are insufficient, a shared soul reserve, and pool/registry cleanup on weapon exit. Full-game collision callbacks, multiplayer behavior, balance, and frame-time spikes still require testing in Brotato with the target Godot 3.x game build. Translation binaries must be regenerated from the CSV by the Godot import pipeline when the source text changes.
+3.6 版本对三个变更脚本的静态验证通过，没有错误或警告。对全项目 1,976 个文件的扫描另报 174 个错误和 76 个警告，因此全项目扫描并非干净通过。隔离的 3.7 版本测试使用游戏依赖桩解析并运行实际斩击脚本；独立效果测试替换指示器渲染和外部服务，验证武器冷却互相独立、灵魂不足时保留强化就绪状态、灵魂储备共享，以及武器退出时对象池和登记关系的清理。完整游戏中的碰撞回调、多人游戏行为、数值平衡和帧耗时尖峰，仍需在目标 3.x 游戏版本中验证。CSV 文本变更后，需通过编辑器导入流程重新生成翻译二进制文件。
