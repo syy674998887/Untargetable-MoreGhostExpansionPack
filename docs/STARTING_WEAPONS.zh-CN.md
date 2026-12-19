@@ -2,7 +2,53 @@
 
 配置位于 [`NewContentData.tres`](../NewContentData.tres) 的 `extra_starting_weapons`，只增加角色选择界面的可选初始武器，不代表同时发放数组内的所有武器。原版角色资源、原有初始武器、武器能力和解锁规则均保持原样。
 
-覆盖原版 50、Abyssal Terrors（DLC1）14、Primal Dread（DLC2）10，共 74 个官方角色；另兼容 YzTato 的 13 个角色和 Fantasy 的 17 个角色。零武器槽角色显式配置空数组。角色归属以对应内容集中的角色清单为准，DLC2 的角色资源实际位于 `items/characters/`。
+覆盖原版 50、Abyssal Terrors（DLC1）14、Primal Dread（DLC2）10，共 74 个官方角色；另兼容 YzTato 的 13 个角色、Fantasy 的 17 个角色和 Dbear-Capybara 的 37 个角色。零武器槽角色显式配置空数组。角色归属以对应内容集中的角色清单为准，DLC2 的角色资源实际位于 `items/characters/`。
+
+## Dbear-Capybara 兼容
+
+以下 37 个角色通过 NCL 的 `extra_starting_weapons` 增加幽魂武器选项，不修改 Dbear-Capybara 的角色资源。每项是可供开局选择的武器，不会一次性发放整组武器；保持角色原有开局武器、槽位和特殊规则。`cyber_sword_saint`、`Daji`、`forest_girl` 的武器槽为零，`iridescent_chimera` 使用其自身的全武器开局逻辑，因此显式为空。彗星牛仔禁用近战，晶体骑士、姐姐和宗师禁用远程，怪物只配置远程武器；未来战士遵守至少 II 级的武器品阶限制。
+
+| 角色 ID（省略 `character_`） | 幽魂武器选项 | 配置依据与限制 |
+| --- | --- | --- |
+| `angel` | 剑 I、镰刀 I | 以近战选项搭配其复活与生存路线。 |
+| `senior_sister` | 剑 I、太刀 I | 只提供近战武器，遵守禁用远程规则。 |
+| `capybara` | 剑 I、手枪 I | 提供常规近战与远程选择。 |
+| `cp_comet_cowboy` | 弓 I、手枪 I | 全部为远程武器，遵守禁用近战规则。 |
+| `cp_crystal_knight` | 剑 I、尖刺盾 I | 只提供近战武器，遵守禁用远程规则。 |
+| `curse_scholar` | 魔杖 I、镰刀 I | 魔杖提供幸运缩放，镰刀提供近战和暴击伤害路线。 |
+| `cp_cute_orange` | 剑 I、电击枪 I | 兼顾近战和元素远程。 |
+| `cp_cyber_sword_saint` | 无 | 武器槽为零，显式空数组。 |
+| `Daji` | 无 | 武器槽为零，显式空数组。 |
+| `disabled_octopus` | 太刀 I、剑 I | 利用高攻速强化快速挥击，并遵守 8 槽上限。 |
+| `cp_dragontato` | 三叉戟 I、太刀 I | 提供原始近战与快速刀剑选择。 |
+| `eight_bit_capybara` | 剑 I、手枪 I | 提供两种常规伤害类型的开局选项。 |
+| `cp_exorcist_miko` | 魔杖 I、电击枪 I | 提供幸运远程与元素远程路线。 |
+| `cp_fire_beard` | 电击枪 I、火箭筒 I | 以火焰套装关联的远程武器为主。 |
+| `cp_forest_girl` | 无 | 武器槽为零，显式空数组。 |
+| `cp_furnace` | 扳手 I、电击枪 I | 扳手支持工程路线，电击枪提供元素伤害选项。 |
+| `cp_future_warrior` | 剑 II、弓 II | 两把武器均为 II 级，满足最低品阶。 |
+| `golden` | 手枪 I、镰刀 I | 提供远程和近战的常规开局选项。 |
+| `hero_capybara` | 剑 I、镰刀 I | 提供近战伤害与暴击伤害成长路线。 |
+| `cp_iridescent_chimera` | 无 | 由角色的全武器开局效果处理，避免重复指定选项。 |
+| `junior_sister` | 剑 I、弓 I、镰刀 I | 提供三种常规选择，符合 3 槽限制。 |
+| `cp_long_tongue` | 魔杖 I、扳手 I | 魔杖承接幸运，扳手提供工程路线。 |
+| `lucky_puppet` | 弓 I、镰刀 I | 弓提供暴击率路线，镰刀利用暴击伤害加成。 |
+| `cp_master` | 剑 I、太刀 I | 只提供近战武器，遵守禁用远程规则。 |
+| `cp_monster` | 手枪 I | 只提供远程武器，并遵守 1 槽上限及禁用近战规则。 |
+| `cp_relic_hunter` | 弓 I、手枪 I | 以远程武器配合范围路线，避免其远程伤害惩罚之外的近战选择。 |
+| `spider_master` | 剑 I、火箭筒 I | 提供两种攻击类型，未超过 8 槽上限。 |
+| `cp_spirit_gatherer` | 剑 I、魔杖 I | 以击杀成长方向搭配近战和幸运远程选择。 |
+| `cp_time_merchant` | 镰刀 I | 单项近战选项，保留角色的商人路线。 |
+| `cp_time_traveller` | 电击枪 I、扳手 I | 分别承接元素与工程属性。 |
+| `turretato` | 扳手 I、电击枪 I | 扳手匹配构筑物路线，电击枪提供远程备选。 |
+| `cp_two_arms` | 剑 I、太刀 I | 两项近战选择，符合 2 槽限制并利用攻速加成。 |
+| `cp_uncle_zhang` | 魔杖 I、弓 I | 魔杖利用幸运，弓提供暴击方向。 |
+| `vampire_queen` | 三叉戟 I、镰刀 I | 两项近战选择，支持生命偷取和击杀路线。 |
+| `cp_weapon_creator` | 剑 I | 只提供一项选择，符合 1 槽和锁定当前武器规则。 |
+| `cp_whale_keeper` | 弓 I、手枪 I | 提供两种远程选择，避免引入构筑物。 |
+| `zhao_zilong` | 剑 I、骑枪 I | 以两种近战武器配合其武器战斗路线。 |
+
+Dbear-Capybara 的 `eight_bit_capybara` 与 `hero_capybara` 各有一个锁定角色资源副本；配置按唯一 `my_id` 生效，每个 ID 只登记一次。总计配置 141 个角色键：74 个官方角色、13 个 YzTato、17 个 Fantasy 和 37 个 Dbear-Capybara。
 
 ## ID、等级与武器机制
 
