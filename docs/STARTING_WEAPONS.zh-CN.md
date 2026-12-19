@@ -42,7 +42,7 @@
 
 YzTato 的可选项总数由下文基础表的 25 个增至 27 个。四个零武器槽角色继续保持空数组，幽灵现在覆盖全部 14 个幽魂武器族。
 
-`bonus_crit_damage` 使用原生效果键，在内容集的 `stats` 注册为副属性，显示在副属性面板；名称及正负变化说明均在 `translations/mgep_translation.csv` 提供 13 种语言。`icon` 和 `small_icon` 均使用 `content/stats/pics/stat_bonus_crit_damage_icon.webp`，可编辑源文件为同名 SVG。修改 SVG 后可在 Mod 根目录用 `magick -background none content/stats/pics/stat_bonus_crit_damage_icon.svg -define webp:lossless=true content/stats/pics/stat_bonus_crit_damage_icon.webp` 重新生成。
+`bonus_crit_damage` 使用原生效果键，在内容集的 `stats` 注册为副属性，显示在副属性面板；名称 `BONUS_CRIT_DAMAGE` 在 `translations/mgep_translation.csv` 提供 13 种语言。`icon` 和 `small_icon` 均使用 `content/stats/pics/stat_bonus_crit_damage_icon.webp`，可编辑源文件为同名 SVG。修改 SVG 后可在 Mod 根目录用 `magick -background none content/stats/pics/stat_bonus_crit_damage_icon.svg -define webp:lossless=true content/stats/pics/stat_bonus_crit_damage_icon.webp` 重新生成。
 
 通用镰刀虚影效果的 ID 为 `mgep_ghost_scythe_afterimage`，太刀发射刀光的效果 ID 为 `mgep_ghost_katana_slash`，分别位于 `extensions/effects/ghost_scythe/` 与 `extensions/effects/ghost_katana/`；两者共用的 HUD 和进度逻辑位于 `extensions/effects/shared/`。镰刀虚影伤害直接读取效果资源的 `value`，并用该资源的 `scaling_stats` 缩放，不使用独立伤害导出字段。效果使用玩家级共享虚影进度：武器本体、投射物、刀光或虚影每次命中敌人并造成伤害时，累加进度，增量由命中武器上虚影效果资源的 `progress_per_hit` 独立配置（幽魂镰刀四个品阶分别为 3%/6%/9%/12%），进度满 100% 时给每把已注册的带虚影效果武器各加 1 次储备，溢出部分最多连续结算。每把武器的储备上限由效果资源中的 `max_charges` 定义（幽魂镰刀四个品阶均为 10），该武器下次攻击启动前消耗 1 次，在武器周围召出虚影。虚影挂在来源武器 Sprite 下，随武器移动、转向、挥动和缩放，复制武器图像与碰撞形状；自身只播放显形、膨胀和收缩消散，不再独立后拉或横扫。消散前仅在武器本体的伤害窗口内开启虚影碰撞，每个虚影对同一敌人只命中一次；放大的碰撞范围可以命中本体未碰到的敌人。虚影携带武器效果，命中、暴击与击杀均归属原武器；击杀会计入该武器的成长计数。显形后再膨胀 8%，扭曲逐渐增强，再回落到配置倍率；收缩阶段逐渐溶解。
 
