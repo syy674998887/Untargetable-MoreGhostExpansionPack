@@ -252,11 +252,7 @@ zones = [  ]
 tracked_items = {
 }
 tracked_effects = {
-"item_mgep_ghost_tree": 0,
-"weapon_ghost_slingshot_1_bounce_damage": 0,
-"weapon_ghost_slingshot_2_bounce_damage": 0,
-"weapon_ghost_slingshot_3_bounce_damage": 0,
-"weapon_ghost_slingshot_4_bounce_damage": 0
+"item_mgep_ghost_tree": 0
 }
 primary_stats_list = [  ]
 effect_keys_full_serialization = [  ]
