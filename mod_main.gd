@@ -17,6 +17,9 @@ func _init():
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
 func mgep_install_script_extensions() -> void:
 	var extensions: Array = [
+		"upgrades_ui.gd",
+		# HUD: ghost_counter_hud
+
 		"dlc_2_data.gd",
 		"turret.gd",
 		# WEAPONS: ghost_wrench[ 1/2 ]

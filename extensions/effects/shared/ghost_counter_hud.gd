@@ -14,6 +14,7 @@ var _mgep_progress_bar: ProgressBar = null
 var _mgep_progress_label: Label = null
 var _mgep_progress: float = 0.0
 var _mgep_progress_dirty: bool = false
+var _mgep_hidden: bool = false
 
 # ══════════════════════════════════════════ Extensions ══════════════════════════════════════════ #
 
@@ -153,7 +154,17 @@ func mgep_register_counter(counter_key: String, texture: Texture, title_key: Str
 	number.text = str(count)
 	card.modulate.a = 0.55 if count == 0 else 1.0
 	mgep_refresh_order()
-	show()
+	mgep_apply_visibility()
+
+func mgep_set_hidden(hidden: bool) -> void:
+	_mgep_hidden = hidden
+	mgep_apply_visibility()
+
+func mgep_is_hidden() -> bool:
+	return _mgep_hidden
+
+func mgep_apply_visibility() -> void:
+	visible = not _mgep_hidden and not _mgep_rows.empty()
 
 func mgep_set_progress(progress: float, enabled: bool) -> void:
 	if not is_instance_valid(_mgep_progress_header):
@@ -253,7 +264,7 @@ func mgep_unregister_counter(counter_key: String) -> void:
 		set_process(false)
 	remove_child(card)
 	card.queue_free()
-	visible = not _mgep_rows.empty()
+	mgep_apply_visibility()
 	update()
 
 func mgep_refresh_order() -> void:

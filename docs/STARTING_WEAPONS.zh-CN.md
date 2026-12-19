@@ -63,6 +63,12 @@ YzTato 的配置位于 YzTato 自己的 `NewContentData.tres`，角色 ID 使用
 
 镰刀虚影效果使用继承自 `Effect` 的 `value` 作为基础伤害，并使用效果资源的 `scaling_stats` 缩放，不使用独立的全局 `weapon.gd` 扩展。虚影挂在来源武器 Sprite 下，随武器移动、转向、挥动和缩放；对象池只复用已经结束的虚影，不限制同屏的实际虚影数量。
 
+## 左侧计数栏
+
+幽魂太刀的魂数、幽魂镰刀的虚影储备和共享虚影进度显示在 HUD 左侧的生命容器内，每个玩家一份。进入升级（属性选择）页面或宝箱选择页面时计数栏隐藏，避免与选择界面重叠；选项处理完毕、选择界面关闭后恢复显示。
+
+隐藏由 [`upgrades_ui.gd`](../extensions/upgrades_ui.gd) 在 `show_options()` 与 `hide()` 时调用计数栏的 `mgep_set_hidden()` 完成。`ghost_counter_hud.gd` 只记录隐藏状态，不覆盖原有的“无计数行即隐藏”规则，也没有为此扩展其他全局脚本。
+
 ## 检查方法
 
 复核时应确认 MGEP 的 `extra_starting_weapons` 恰好包含 74 个官方角色键，YzTato 的资源恰好包含 13 个 `character_yztato_` 键；所有非空武器 ID 必须已注册，数组内部不得重复。还应核对零武器槽、近远程限制、最低品阶以及 YzTato 未启用 MGEP 时的未知 ID 跳过行为。
