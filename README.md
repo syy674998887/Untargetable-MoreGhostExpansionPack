@@ -48,7 +48,7 @@ Weapon families (each with four upgrade tiers):
 
 `NewContentData.tres` is the aggregate resource consumed by the loader. Item `ghost_tree` (幽魂树, tier 1) is registered through the standard item data schema.
 
-The pack also supplies character-specific starting weapon choices through NCL's `extra_starting_weapons`, covering 50 base-game, 14 DLC1 and 10 DLC2 characters, plus 13 YzTato, 17 Fantasy and 37 Dbear-Capybara characters. Native no-weapons restrictions remain in place, and third-party character resources are unchanged. See the [per-character selection rationale and restrictions (简体中文)](docs/STARTING_WEAPONS.zh-CN.md).
+The pack also supplies character-specific starting weapon choices through NCL's `extra_starting_weapons` for 50 base-game, 14 DLC1 and 10 DLC2 characters. YzTato keeps its ghost weapon choices in its own content resource; Fantasy and Dbear-Capybara are not registered by this pack. Native no-weapons restrictions remain in place. See the [per-character selection rationale and restrictions (简体中文)](docs/STARTING_WEAPONS.zh-CN.md).
 
 Ghost Slingshot I is an additional choice for all 28 official characters whose native starting weapons include Slingshot I, plus Ghost. Its actual ID is `weapon_ghost_slingshot_1`, without the `mgep` segment. Existing choices and character restrictions remain unchanged.
 
