@@ -1,11 +1,11 @@
 [gd_resource type="Resource" load_steps=2 format=2]
 
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_afterimage_effect.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_katana/ghost_katana_slash_effect.gd" type="Script" id=1]
 
 [resource]
 script = ExtResource( 1 )
-key = "mgep_ghost_afterimage"
-text_key = "EFFECT_MGEP_GHOST_AFTERIMAGE"
+key = "mgep_ghost_katana_slash"
+text_key = "EFFECT_MGEP_GHOST_KATANA_SLASH"
 value = 55
 custom_key = ""
 storage_method = 0

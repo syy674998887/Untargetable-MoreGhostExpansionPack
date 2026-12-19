@@ -4,7 +4,7 @@ extends "res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons
 # The kills attributed to the turret are accumulated here and thus credited to this wrench.
 # There is no need to modify the scripts `weapon_data`, `run_data`, or `main`.
 
-const GhostWrenchTurretEffect = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd")
+const GhostWrenchTurretEffect = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench/ghost_wrench_turret_effect.gd")
 
 var _ghost_wrench_turrets: Array = []
 

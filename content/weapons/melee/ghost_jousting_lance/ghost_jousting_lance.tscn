@@ -41,7 +41,7 @@ shader_param/wave_strenght = 0.174
 resource_local_to_scene = true
 radius = 72.4431
 
-[node name="JoustingLance" instance=ExtResource( 2 )]
+[node name="GhostJoustingLance" instance=ExtResource( 2 )]
 script = ExtResource( 4 )
 outline_shader_mat = SubResource( 3 )
 

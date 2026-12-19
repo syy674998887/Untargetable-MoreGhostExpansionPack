@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=4 format=2]
 
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench/ghost_wrench_turret_effect.gd" type="Script" id=1]
 [ext_resource path="res://entities/structures/turret/laser/laser_turret.tscn" type="PackedScene" id=2]
 [ext_resource path="res://entities/structures/turret/laser/laser_turret_stats.tres" type="Resource" id=3]
 

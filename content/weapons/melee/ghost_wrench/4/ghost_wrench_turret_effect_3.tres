@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=5 format=2]
 
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench/ghost_wrench_turret_effect.gd" type="Script" id=1]
 [ext_resource path="res://entities/structures/turret/rocket/rocket_turret.tscn" type="PackedScene" id=2]
 [ext_resource path="res://items/all/00_base_game/turret_rocket/turret_rocket_exploding_effect.tres" type="Resource" id=3]
 [ext_resource path="res://entities/structures/turret/rocket/rocket_turret_stats.tres" type="Resource" id=4]

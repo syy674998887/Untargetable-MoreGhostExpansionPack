@@ -1,10 +1,6 @@
 extends "res://entities/structures/turret/turret.gd"
 
-# 为“幽魂扳手召唤的炮塔”打标签，并把炮塔与其召唤者（幽魂扳手）一一关联起来。
-# 关联只使用 meta 标签 + 弱引用，不对 Turret 本体做任何破坏性修改，且兼容其它 mod。
-# 击杀归属通过 Turret 的 meta 上的弱引用找到对应扳手，再交给扳手累计。
-
-const GhostWrenchTurretEffect = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd")
+const GhostWrenchTurretEffect = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench/ghost_wrench_turret_effect.gd")
 
 
 func set_data(data: Resource) -> void:
@@ -19,7 +15,7 @@ func set_data(data: Resource) -> void:
 		_clear_ghost_wrench_owner()
 
 
-# ══════════════════════════════════════════ 归属绑定 ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Binding ══════════════════════════════════════════ #
 func _bind_ghost_wrench_owner(tier: int) -> void:
 	_clear_ghost_wrench_owner()
 	set_meta(GhostWrenchTurretEffect.TIER_META, tier)
@@ -67,8 +63,6 @@ func _clear_ghost_wrench_owner() -> void:
 	if has_meta(GhostWrenchTurretEffect.TIER_META):
 		remove_meta(GhostWrenchTurretEffect.TIER_META)
 
-
-# 只读取，不修改 meta（清除动作统一由 _clear_ghost_wrench_owner 负责）。
 func _get_ghost_wrench_owner() -> Node:
 	if not has_meta(GhostWrenchTurretEffect.OWNER_META):
 		return null
@@ -84,13 +78,11 @@ func _get_ghost_wrench_owner() -> Node:
 		return null
 	return wrench
 
-
-# 供扳手在清理弱引用时回查：这个炮塔当前是否仍指向我。
 func get_ghost_wrench_owner_node() -> Node:
 	return _get_ghost_wrench_owner()
 
 
-# ══════════════════════════════════════════ 击杀归属 ══════════════════════════════════════════ #
+# ══════════════════════════════════════════ Kill attribution ══════════════════════════════════════════ #
 func on_ghost_wrench_turret_killed_something(thing_killed: Node, _hitbox = null) -> void:
 	var wrench = _get_ghost_wrench_owner()
 	if wrench == null or not wrench.has_method("on_ghost_wrench_turret_killed_enemy"):
@@ -107,7 +99,7 @@ func _spawn_projectile(position: Vector2) -> Node:
 	var hitbox = projectile._hitbox
 	if hitbox == null or not hitbox.has_signal("killed_something"):
 		return projectile
-	# 弹丸回池时会断开 killed_something 的全部连接，所以每次发射都要重新接上。
+
 	if not hitbox.is_connected("killed_something", self, "on_ghost_wrench_turret_killed_something"):
 		hitbox.connect(
 			"killed_something",
@@ -117,10 +109,6 @@ func _spawn_projectile(position: Vector2) -> Node:
 		)
 	return projectile
 
-
-# 燃烧致死：燃烧 tick 会以 hitbox == null 调用 from.on_weapon_hit_something。
-# take_damage 在 _pending_die 时会返回 [0,0,false]，因此只有“真正致死的那一次”同时满足
-# damage_dealt > 0 且 _pending_die == true，可用于防止重复计数。
 func on_weapon_hit_something(thing_hit: Node, damage_dealt: int, hitbox: Hitbox) -> void:
 	if hitbox != null or damage_dealt <= 0:
 		return
