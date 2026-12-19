@@ -9,4 +9,4 @@ stat_name = "bonus_crit_damage"
 icon = ExtResource( 2 )
 small_icon = ExtResource( 2 )
 is_primary_stat = false
-is_dlc_stat = false
+is_dlc_stat = true

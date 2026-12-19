@@ -23,7 +23,7 @@
 | 幽魂魔杖 / `wand` | 远程 | 幸运缩放，弹射、击退，击杀增加幸运；不按元素缩放。 |
 | 幽魂太刀 / `katana` | 近战、刀剑 | 近战伤害 + 攻速缩放，快速单发挥击；击杀增加攻速。攻速越高收益越大，但依赖持续击杀积累。 |
 | 幽魂弹弓 / `slingshot` | 远程、原始 | 60% 远程伤害缩放，I 级自带一次弹射；每击杀 27 个敌人增加 1 点弹射伤害，高等级降低击杀门槛。不是幸运缩放，也不是暴击成长武器。 |
-| 幽魂镰刀 / `scythe` | 近战 | 150% 近伤与 1%/2%/3%/4% 暴击伤害加成缩放，3 倍基础暴伤、3% 基础暴击率；每击杀 50/45/40/35 个敌人增加 1% 暴击伤害加成。命中敌人累积共享虚影进度，满 100% 时获得虚影次数（各品阶上限均为 10），在下一次攻击前召出附着于武器的虚影，随武器挥动攻击，之后缩小消散。 |
+| 幽魂镰刀 / `scythe` | 近战 | 150% 近伤与 50%/60%/70%/80% 暴击伤害加成缩放，3 倍基础暴伤、3% 基础暴击率；每击杀 50/45/40/35 个敌人增加 1% 暴击伤害加成。命中敌人累积共享虚影进度，满 100% 时获得虚影次数（各品阶上限均为 10），在下一次攻击前召出附着于武器的虚影，随武器挥动攻击，之后缩小消散。 |
 
 ## 幽魂镰刀补充配置
 
@@ -42,11 +42,11 @@
 
 YzTato 的可选项总数由下文基础表的 25 个增至 27 个。四个零武器槽角色继续保持空数组，幽灵现在覆盖全部 14 个幽魂武器族。
 
-`bonus_crit_damage` 使用原生效果键，在内容集的 `stats` 注册非主属性资源供图标查询；`icon` 和 `small_icon` 均使用 `content/stats/pics/stat_bonus_crit_damage_icon.webp`，可编辑源文件为同名 SVG。修改 SVG 后可在 Mod 根目录用 `magick -background none content/stats/pics/stat_bonus_crit_damage_icon.svg -define webp:lossless=true content/stats/pics/stat_bonus_crit_damage_icon.webp` 重新生成。
+`bonus_crit_damage` 使用原生效果键，在内容集的 `stats` 注册为副属性，显示在副属性面板；名称及正负变化说明均在 `translations/mgep_translation.csv` 提供 13 种语言。`icon` 和 `small_icon` 均使用 `content/stats/pics/stat_bonus_crit_damage_icon.webp`，可编辑源文件为同名 SVG。修改 SVG 后可在 Mod 根目录用 `magick -background none content/stats/pics/stat_bonus_crit_damage_icon.svg -define webp:lossless=true content/stats/pics/stat_bonus_crit_damage_icon.webp` 重新生成。
 
 通用镰刀虚影效果的 ID 为 `mgep_ghost_scythe_afterimage`，太刀发射刀光的效果 ID 为 `mgep_ghost_katana_slash`，分别位于 `extensions/effects/ghost_scythe/` 与 `extensions/effects/ghost_katana/`；两者共用的 HUD 和进度逻辑位于 `extensions/effects/shared/`。镰刀虚影伤害直接读取效果资源的 `value`，并用该资源的 `scaling_stats` 缩放，不使用独立伤害导出字段。效果使用玩家级共享虚影进度：武器本体、投射物、刀光或虚影每次命中敌人并造成伤害时，累加进度，增量由命中武器上虚影效果资源的 `progress_per_hit` 独立配置（幽魂镰刀四个品阶分别为 3%/6%/9%/12%），进度满 100% 时给每把已注册的带虚影效果武器各加 1 次储备，溢出部分最多连续结算。每把武器的储备上限由效果资源中的 `max_charges` 定义（幽魂镰刀四个品阶均为 10），该武器下次攻击启动前消耗 1 次，在武器周围召出虚影。虚影挂在来源武器 Sprite 下，随武器移动、转向、挥动和缩放，复制武器图像与碰撞形状；自身只播放显形、膨胀和收缩消散，不再独立后拉或横扫。消散前仅在武器本体的伤害窗口内开启虚影碰撞，每个虚影对同一敌人只命中一次；放大的碰撞范围可以命中本体未碰到的敌人。虚影携带武器效果，命中、暴击与击杀均归属原武器；击杀会计入该武器的成长计数。显形后再膨胀 8%，扭曲逐渐增强，再回落到配置倍率；收缩阶段逐渐溶解。
 
-效果 `.tres` 使用继承自 `Effect` 的 `value` 作为虚影基础伤害，使用 `scaling_stats` 进行伤害缩放（幽魂镰刀各品阶同时按暴击伤害和近战伤害加成，近战伤害系数为 50%/60%/70%/80%）；还可分别设置显形时间 `emergence_duration`、膨胀时间 `growth_duration`、回落时间 `settle_duration`、最终倍率、颜色和储备上限 `max_charges`。`duration` 是总时长，剩余时间用于收缩消散；总时长不足时自动延长，以完整执行三个动画阶段并保留至少 0.01 秒消散。诅咒时正向提高虚影基础伤害与每项缩放系数，资源和序列化数据均不使用独立的 `damage` 字段。
+效果 `.tres` 使用继承自 `Effect` 的 `value` 作为虚影基础伤害，使用 `scaling_stats` 进行伤害缩放（幽魂镰刀虚影受 100% 暴击伤害加成，以及 50%/60%/70%/80% 近战伤害加成影响）；还可分别设置显形时间 `emergence_duration`、膨胀时间 `growth_duration`、回落时间 `settle_duration`、最终倍率、颜色和储备上限 `max_charges`。`duration` 是总时长，剩余时间用于收缩消散；总时长不足时自动延长，以完整执行三个动画阶段并保留至少 0.01 秒消散。诅咒时正向提高虚影基础伤害与每项缩放系数，资源和序列化数据均不使用独立的 `damage` 字段。
 
 ## 战斗 HUD 计数栏
 
