@@ -1,6 +1,7 @@
 extends "res://weapons/melee/melee_weapon.gd"
 
-const MGEP_AFTERIMAGE_EFFECT_ID: String = "mgep_ghost_afterimage"
+const MGEP_AFTERIMAGE_EFFECT_ID: String = "mgep_ghost_katana_slash"
+const MGEP_CRIT_AFTERIMAGE_EFFECT_ID: String = "mgep_ghost_scythe_afterimage"
 const MGEP_AFTERIMAGE_LAUNCH_RATIO: float = 1.0 / 3.0
 const MGEP_AFTERIMAGE_MIN_DELAY: float = 0.05
 const MGEP_AFTERIMAGE_ORIGIN_OFFSET: float = 34.0
@@ -11,6 +12,9 @@ var _mgep_afterimage_timer: Timer = null
 var _mgep_pending_afterimage_data: Dictionary = {}
 
 # ══════════════════════════════════════════ Extension ══════════════════════════════════════════ #
+func _ready() -> void:
+	call_deferred("_mgep_bind_counter_effects")
+
 func on_killed_something(_thing_killed: Node, hitbox: Hitbox) -> void:
 	.on_killed_something(_thing_killed, hitbox)
 	_mgep_apply_kill_count_scaling()
@@ -18,6 +22,7 @@ func on_killed_something(_thing_killed: Node, hitbox: Hitbox) -> void:
 
 func shoot() -> void:
 	var afterimage_effects: Array = _mgep_get_afterimage_effects()
+	_mgep_bind_crit_afterimage_effects()
 	if afterimage_effects.empty():
 		.shoot()
 		return
@@ -25,6 +30,13 @@ func shoot() -> void:
 	_mgep_schedule_afterimage(afterimage_effects)
 
 # ══════════════════════════════════════════ Helpers ══════════════════════════════════════════ #
+
+func _mgep_bind_counter_effects() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	_mgep_bind_crit_afterimage_effects()
+	for effect in _mgep_get_afterimage_effects():
+		effect.mgep_bind_counter(self)
 
 func _mgep_setup_afterimage_timer() -> void:
 	_mgep_afterimage_timer = Timer.new()
@@ -47,6 +59,11 @@ func _mgep_get_afterimage_effects() -> Array:
 		if effect.get_id() == MGEP_AFTERIMAGE_EFFECT_ID:
 			afterimage_effects.append(effect)
 	return afterimage_effects
+
+func _mgep_bind_crit_afterimage_effects() -> void:
+	for effect in effects:
+		if effect.get_id() == MGEP_CRIT_AFTERIMAGE_EFFECT_ID:
+			effect.mgep_bind_weapon(self)
 
 func _mgep_notify_afterimage_effects(method: String) -> void:
 	for effect in effects:

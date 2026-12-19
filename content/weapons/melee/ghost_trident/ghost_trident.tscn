@@ -41,7 +41,7 @@ shader_param/wave_strenght = 0.174
 resource_local_to_scene = true
 radius = 134.004
 
-[node name="Spear" instance=ExtResource( 1 )]
+[node name="GhostTrident" instance=ExtResource( 1 )]
 script = ExtResource( 9 )
 outline_shader_mat = SubResource( 3 )
 

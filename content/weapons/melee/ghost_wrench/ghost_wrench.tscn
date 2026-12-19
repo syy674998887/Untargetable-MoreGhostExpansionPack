@@ -41,7 +41,7 @@ shader_param/wave_strenght = 0.174
 resource_local_to_scene = true
 radius = 72.4431
 
-[node name="Wrench" instance=ExtResource( 1 )]
+[node name="GhostWrench" instance=ExtResource( 1 )]
 script = ExtResource( 9 )
 outline_shader_mat = SubResource( 3 )
 

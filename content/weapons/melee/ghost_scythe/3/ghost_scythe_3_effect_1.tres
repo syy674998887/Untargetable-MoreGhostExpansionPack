@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_scythe/ghost_scythe_afterimage_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = "mgep_ghost_scythe_afterimage"
+text_key = "EFFECT_MGEP_GHOST_SCYTHE_AFTERIMAGE"
+value = 30
+custom_key = ""
+storage_method = 0
+effect_sign = 0
+custom_args = [  ]
+max_charges = 10
+progress_per_hit = 9.0
+scaling_stats = [ [ "bonus_crit_damage", 0.05 ], [ "stat_melee_damage", 0.7 ] ]
+final_scale = 2.4
+duration = 0.84
+emergence_duration = 0.18
+growth_duration = 0.18
+settle_duration = 0.3
+initial_scale = 0.025
+distortion_strength = 0.055
+distortion_speed = 5.5
+modulate = Color( 0.55, 0.9, 1, 0.75 )
+self_modulate = Color( 0.75, 1, 1, 1 )

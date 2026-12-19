@@ -12,6 +12,12 @@ func update_sprite(new_sprite: Texture) -> void:
     .update_sprite(new_sprite)
     moregep_update_sprite(new_sprite)
 
+func shoot() -> void:
+    for effect in effects:
+        if effect.get_id() == "mgep_ghost_scythe_afterimage":
+            effect.mgep_bind_weapon(self)
+    .shoot()
+
 # ══════════════════════════════════════════ Custom ══════════════════════════════════════════ #
 
 func moregep_update_highlighting() -> void:

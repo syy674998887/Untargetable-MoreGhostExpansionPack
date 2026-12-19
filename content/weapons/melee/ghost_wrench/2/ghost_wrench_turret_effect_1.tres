@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=5 format=2]
 
-[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench_turret_effect.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_wrench/ghost_wrench_turret_effect.gd" type="Script" id=2]
 [ext_resource path="res://entities/structures/turret/flame/flame_turret.tscn" type="PackedScene" id=3]
 [ext_resource path="res://items/all/00_base_game/turret_flame/turret_flame_burning_effect.tres" type="Resource" id=4]
 [ext_resource path="res://entities/structures/turret/flame/flame_turret_stats.tres" type="Resource" id=5]
