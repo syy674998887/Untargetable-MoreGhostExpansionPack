@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Bonus critical damage</title>
+  <desc>Red critical-hit burst traced from res://items/stats/crit_chance.png, with a light gold plus for bonus damage.</desc>
+  <path fill="#ed555b" d="M93 2L50 29L41 17L38 28L35 32L8 14L23 37L28 48L23 50L29 56L9 81L2 93L39 64L42 81L46 92L46 79L49 67L83 94L65 57L67 55L78 53L65 48L79 28Z"/>
+  <path fill="#c5333d" d="M93 2L79 28L65 48L78 53L67 55L65 57L83 94L55 59L55 47Z"/>
+  <path fill="#ffe6a8" stroke="#a5232c" stroke-width="2" stroke-linejoin="round" d="M45 34H54V43H63V52H54V61H45V52H36V43H45Z"/>
+</svg>
