@@ -9,7 +9,7 @@ export(float, 100.0, 2000.0) var slash_distance: float = 620.0
 
 const MGEP_SLASH_POOL_SIZE: int = 4
 const MGEP_SLASH_PROJECTILE = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/ghost_katana/ghost_katana_slash_projectile.gd")
-const MGEP_SOUL_TEXTURE = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/particles/ghost_fire/ghost_fire.webp")
+const MGEP_SOUL_TEXTURE = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/content/weapons/melee/ghost_katana/ghost_katana_soul_icon.webp")
 const MGEP_COUNTER_HUD = preload("res://mods-unpacked/Untargetable-MoreGhostExpansionPack/extensions/effects/shared/ghost_counter_hud.gd")
 
 var _mgep_next_slash_slot: int = 0
